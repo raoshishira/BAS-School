@@ -1,0 +1,138 @@
+---
+import Base from "@/layouts/Base.astro";
+
+const facilities = [
+  {
+    title: "Smart Digital Classrooms",
+    icon: "🖥️",
+    desc: "Interactive technology-supported classrooms designed to make learning visual, engaging, and experiential."
+  },
+  {
+    title: "Science Laboratories",
+    icon: "🔬",
+    desc: "Practical learning environments where students connect scientific concepts with observation, experimentation, and discovery."
+  },
+  {
+    title: "Computer & Coding Lab",
+    icon: "💻",
+    desc: "A dedicated modern computing environment for digital literacy, programming, technology projects, and innovation."
+  },
+  {
+    title: "Well-Stocked Library",
+    icon: "📚",
+    desc: "A rich collection of books, reference materials, journals, and quiet reading spaces to foster independent curiosity."
+  },
+  {
+    title: "Sports & Athletics",
+    icon: "🏃",
+    desc: "Expansive outdoor and indoor sports facilities promoting physical fitness, teamwork, sportsmanship, and discipline."
+  },
+  {
+    title: "Karate & Martial Arts",
+    icon: "🥋",
+    desc: "Structured martial arts training instilling self-discipline, agility, focus, and self-defence skills."
+  },
+  {
+    title: "Skating Rink",
+    icon: "🛼",
+    desc: "Exciting sporting activities that hone balance, physical coordination, balance, and confidence."
+  },
+  {
+    title: "Swimming Facility",
+    icon: "🏊",
+    desc: "Supervised swimming activities promoting water safety, stamina, fitness, and overall cardiovascular health."
+  },
+  {
+    title: "Yoga & Mindfulness",
+    icon: "🧘",
+    desc: "Guided sessions that develop flexibility, breath awareness, inner calm, focus, and holistic well-being."
+  },
+  {
+    title: "Arts & Cultural Activities",
+    icon: "🎨",
+    desc: "Music, dance, drama, and visual arts that provide platforms for self-expression and cultural appreciation."
+  }
+];
+
+const campusImages = [
+  "/images/photos/campus/campus-aerial.webp",
+  "/images/photos/campus/campus-building.webp",
+  "/images/photos/campus/campus-view2.webp",
+  "/images/photos/campus/campus-view3.webp",
+  "/images/photos/activities/activity-1.webp",
+  "/images/photos/activities/activity-12.webp"
+];
+---
+
+<Base
+  title="Campus Life & Facilities"
+  meta_title="Campus Life & Facilities | BAS International School Muddebihal"
+  description="Explore the modern campus of BAS International School: smart classrooms, science and coding labs, swimming, karate, skating, yoga, and vibrant student activities."
+  image="/images/photos/campus/campus-aerial.webp"
+>
+  <!-- Hero Section -->
+  <section class="py-16 bg-primary text-white border-b border-white/10">
+    <div class="container text-center" data-fade>
+      <span class="text-xs uppercase tracking-widest bg-white/15 px-4 py-1.5 rounded-full inline-block mb-4 font-semibold">
+        Modern Infrastructure & Student Life
+      </span>
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight">Campus Life & World-Class Facilities</h1>
+      <p class="mt-4 text-base md:text-lg max-w-3xl mx-auto text-white/90">
+        A vibrant, safe, and inspiring 5-acre campus environment designed to nurture intellect, fitness, creativity, and camaraderie.
+      </p>
+    </div>
+  </section>
+
+  <!-- Facilities Grid -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {facilities.map((f) => (
+          <div class="p-8 bg-white/5 border border-white/10 rounded-2xl flex flex-col justify-between hover:bg-white/10 hover:border-white/25 transition-all" data-fade>
+            <div>
+              <div class="text-4xl mb-4">{f.icon}</div>
+              <h3 class="text-2xl font-bold mb-3 text-white">{f.title}</h3>
+              <p class="text-white/85 leading-relaxed text-sm md:text-base">{f.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus Gallery Showcase -->
+  <section class="py-16 bg-primary/95 text-white border-t border-white/10">
+    <div class="container">
+      <div class="text-center max-w-2xl mx-auto mb-12" data-fade>
+        <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">Real Campus Experiences</span>
+        <h2 class="text-3xl font-bold mt-3">Moments Across Our Campus</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {campusImages.map((img) => (
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] border border-white/15 shadow-lg group" data-fade>
+            <img
+              src={img}
+              alt="Campus facility"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-primary border-t border-white/10 text-white text-center">
+    <div class="container max-w-3xl" data-fade>
+      <h2 class="text-3xl font-bold mb-4">Experience Our Campus First-Hand</h2>
+      <p class="text-white/80 mb-8">
+        We invite prospective parents and students to visit our campus in Muddebihal to experience the learning atmosphere.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/admissions" class="btn btn-white">Book a Campus Tour</a>
+        <a href="/contact" class="btn btn-white bg-transparent border-white text-white hover:bg-white hover:text-primary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</Base>

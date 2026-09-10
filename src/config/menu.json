@@ -5,16 +5,60 @@
       "url": "/"
     },
     {
-      "name": "About",
-      "url": "/about"
+      "name": "About BAS",
+      "url": "/about",
+      "hasChildren": true,
+      "children": [
+        { "name": "About School", "url": "/about" },
+        { "name": "Vision & Mission", "url": "/about#vision-mission" },
+        { "name": "Leadership & Founder", "url": "/about#leadership" },
+        { "name": "Principal's Message", "url": "/about#principal" },
+        { "name": "Why BAS", "url": "/about#why-bas" }
+      ]
     },
     {
-      "name": "Amenities",
-      "url": "/features"
+      "name": "Academics",
+      "url": "/academics",
+      "hasChildren": true,
+      "children": [
+        { "name": "Overview", "url": "/academics" },
+        { "name": "Early Years / Nursery", "url": "/academics#nursery" },
+        { "name": "Primary School", "url": "/academics#primary" },
+        { "name": "Middle School", "url": "/academics#middle" },
+        { "name": "Secondary School", "url": "/academics#secondary" },
+        { "name": "CBSE Curriculum", "url": "/academics#cbse" },
+        { "name": "English Communication", "url": "/academics#communication" }
+      ]
     },
-    
     {
-      "name": "Mandatory Disclosure",
+      "name": "Programs",
+      "url": "/programs",
+      "hasChildren": true,
+      "children": [
+        { "name": "Integrated IIT / JEE Foundation", "url": "/programs#iit-jee" },
+        { "name": "Integrated NEET Foundation", "url": "/programs#neet" },
+        { "name": "RQB (Rural Quota Benefit)", "url": "/programs#rqb" },
+        { "name": "Future-Ready Education & Coding", "url": "/programs#future-ready" }
+      ]
+    },
+    {
+      "name": "Campus Life",
+      "url": "/campus-life"
+    },
+    {
+      "name": "Residential",
+      "url": "/residential"
+    },
+    {
+      "name": "Admissions",
+      "url": "/admissions"
+    },
+    {
+      "name": "Gallery",
+      "url": "/gallery"
+    },
+    {
+      "name": "Mandatory Disclosures",
       "url": "/mandatory-disclosures"
     },
     {
@@ -25,20 +69,40 @@
 
   "footer": [
     {
-      "name": "About",
+      "name": "About BAS",
       "url": "/about"
     },
     {
-      "name": "Amenities",
-      "url": "/features"
+      "name": "Academics",
+      "url": "/academics"
     },
     {
-      "name": "Contact",
-      "url": "/contact"
+      "name": "Programs & Foundations",
+      "url": "/programs"
+    },
+    {
+      "name": "Campus Life & Sports",
+      "url": "/campus-life"
+    },
+    {
+      "name": "Residential School",
+      "url": "/residential"
+    },
+    {
+      "name": "Admissions 2026–27",
+      "url": "/admissions"
+    },
+    {
+      "name": "Gallery",
+      "url": "/gallery"
     },
     {
       "name": "Mandatory Disclosures",
       "url": "/mandatory-disclosures"
+    },
+    {
+      "name": "Contact Us",
+      "url": "/contact"
     }
   ]
 }

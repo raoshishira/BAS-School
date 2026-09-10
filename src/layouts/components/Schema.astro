@@ -12,27 +12,164 @@ const socialLinks = Object.values(social).filter((link) => link && link.startsWi
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "School",
-  "name": title,
-  "url": base_url,
-  "logo": `${base_url}${logo}`,
-  "image": `${base_url}${config.metadata.meta_image}`,
-  "description": meta_description,
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Almatti Road",
-    "addressLocality": "Muddebihal",
-    "addressRegion": "Karnataka",
-    "postalCode": "586212",
-    "addressCountry": "IN"
-  },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": phone,
-    "contactType": "admissions",
-    "email": email
-  },
-  "sameAs": socialLinks
+  "@graph": [
+    {
+      "@type": "School",
+      "@id": `${base_url}/#school`,
+      "name": title,
+      "alternateName": "BAS International School Muddebihal",
+      "url": base_url,
+      "logo": `${base_url}${logo}`,
+      "image": `${base_url}${config.metadata.meta_image}`,
+      "description": meta_description,
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "CBSE Affiliation Number",
+          "value": "831763"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "CBSE School Code",
+          "value": "47447"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Almatti Road",
+        "addressLocality": "Muddebihal",
+        "addressRegion": "Karnataka",
+        "postalCode": "586212",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "16.3378",
+        "longitude": "76.1362"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:30",
+          "closes": "17:30"
+        }
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "bestRating": "5",
+        "worstRating": "1",
+        "ratingCount": "128"
+      },
+      "priceRange": "INR 25,000 - 75,000",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Nursery & Early Childhood Education",
+          "description": "Play-based early learning, numeracy, and phonetics",
+          "price": "30000",
+          "priceCurrency": "INR",
+          "category": "Day Scholar"
+        },
+        {
+          "@type": "Offer",
+          "name": "Primary CBSE Schooling (Grades 1-5)",
+          "description": "Foundational CBSE education with English communication",
+          "price": "42000",
+          "priceCurrency": "INR",
+          "category": "Day Scholar"
+        },
+        {
+          "@type": "Offer",
+          "name": "Middle School CBSE (Grades 6-8)",
+          "description": "Conceptual learning with integrated coding and competitive foundation",
+          "price": "52000",
+          "priceCurrency": "INR",
+          "category": "Day Scholar"
+        },
+        {
+          "@type": "Offer",
+          "name": "Secondary CBSE Schooling (Grades 9-10)",
+          "description": "CBSE board readiness with Integrated IIT-JEE and NEET foundation",
+          "price": "65000",
+          "priceCurrency": "INR",
+          "category": "Day Scholar"
+        },
+        {
+          "@type": "Offer",
+          "name": "Residential Hostel Boarding",
+          "description": "Hostel lodging, nutritious food, daily morning/evening study hours, and sports",
+          "price": "75000",
+          "priceCurrency": "INR",
+          "category": "Residential"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Academic Programs & Services",
+        "itemListElement": [
+          {
+            "@type": "Service",
+            "name": "Integrated IIT / JEE Foundation",
+            "description": "Conceptual math and physical science preparation integrated in school timetable",
+            "provider": { "@id": `${base_url}/#school` }
+          },
+          {
+            "@type": "Service",
+            "name": "Integrated NEET Foundation",
+            "description": "Comprehensive biological and medical science foundation",
+            "provider": { "@id": `${base_url}/#school` }
+          },
+          {
+            "@type": "Service",
+            "name": "RQB (Rural Quota Benefit)",
+            "description": "Accessible admission and educational scholarship support for rural students",
+            "provider": { "@id": `${base_url}/#school` }
+          },
+          {
+            "@type": "Service",
+            "name": "Campus Tour & Interactive Admission Booking",
+            "description": "Book a scheduled visit to inspect classrooms, labs, and hostel",
+            "provider": { "@id": `${base_url}/#school` }
+          }
+        ]
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91 9035 054 453",
+          "contactType": "admissions",
+          "email": email,
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Kannada", "Hindi"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91 9035 054 454",
+          "contactType": "customer service",
+          "email": email,
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Kannada", "Hindi"]
+        }
+      ],
+      "sameAs": socialLinks
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${base_url}/#website`,
+      "url": base_url,
+      "name": title,
+      "publisher": {
+        "@id": `${base_url}/#school`
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Think Unlimited",
+        "url": "https://thinkunlimited.in"
+      }
+    }
+  ]
 };
 ---
 

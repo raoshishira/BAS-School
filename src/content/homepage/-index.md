@@ -1,95 +1,104 @@
 ---
 banner:
-  title: "Welcome to BAS International School, </br> Muddebihal <br> CBSE (Syllabus)"
-  content: "Classes 1 to 8 | JEE & NEET Foundation | Junior IAS Program"
-  image: /images/Hero.webp
+  title: "A Future-Ready CBSE Education for Tomorrow's Leaders"
+  content: "Nursery to Grade 10 | AI-Enabled Learning | Integrated IIT & NEET Foundation | Coding & Innovation | English Communication | Residential & Day School<br><br><span class='text-sm bg-white/10 px-3 py-1.5 rounded-full inline-block mt-2 font-medium tracking-wide'>Affiliated to CBSE, New Delhi | Affiliation No. 831763 | School Code 47447</span>"
+  image: /images/photos/campus/campus-aerial.webp
   button:
     enable: true
-    label: Know More
-    link: "#whychooseus"
+    label: Apply for Admission
+    link: "/admissions"
 
 ##key features
 key_features:
-  title: "Why Choose Us"
-  description: Our Expert Faculty, world-class infrastructure, student-centric approach are one of the several reasons to choose BAS International School.
+  title: "Why BAS International School"
+  description: "At BAS International School, Muddebihal, we believe education is not limited to textbooks, examinations and marks. Our approach develops knowledge, confidence, communication, creativity, discipline, leadership and problem-solving abilities."
   feature_list:
-    - icon: "BookOpen" #icon package react-feather-icon
-      title: NEET & JEE
-      content: NEET and JEE prep from early school years.
-    - icon: "Target" #icon package react-feather-icon
-      title: Junior IAS
-      content: IAS foundation starts from Grade 6 onwards.
-    - icon: "Users" #icon package react-feather-icon
-      title: Dual Modes
-      content: Day scholar and residential options available.
-    - icon: "Activity" #icon package react-feather-icon
-      title: Holistic Growth
-      content: Focus on academics, values, and life skills.
-    - icon: "Monitor" #icon package react-feather-icon
-      title: Modern Campus
-      content: Smart classrooms and state-of-the-art facilities.
-    - icon: "UserCheck" #icon package react-feather-icon
-      title: Expert Faculty
-      content: Experienced, trained teachers for every subject.
-    - icon: "Layers" #icon package react-feather-icon
-      title: Small Batches
-      content: Personalized attention in every classroom.
-    - icon: "Edit3" #icon package react-feather-icon
-      title: Activity-Based
-      content: Learning through activities, not just textbooks.
+    - icon: "Monitor"
+      title: "Smart Digital Classrooms"
+      content: "Interactive and technology-supported classrooms to make learning engaging, visual and experiential."
+    - icon: "Cpu"
+      title: "Coding & Innovation"
+      content: "Logical thinking, computational concepts, creativity, project building and future-ready innovation."
+    - icon: "Target"
+      title: "IIT / JEE Foundation"
+      content: "Strengthen conceptual understanding in Mathematics and Science through an integrated school-level approach."
+    - icon: "Activity"
+      title: "NEET Foundation"
+      content: "Strong science fundamentals and competitive exam orientation for medical aspirations."
+    - icon: "MessageCircle"
+      title: "English Communication"
+      content: "Build confidence in speaking, listening, vocabulary, presentations and everyday communication."
+    - icon: "Award"
+      title: "RQB Rural Quota"
+      content: "Expanding access to quality CBSE education for students from rural communities."
+    - icon: "Home"
+      title: "Residential & Day School"
+      content: "Supervised study hours, structured routines, recreation, sports, and holistic student care."
+    - icon: "Compass"
+      title: "Future-Ready Education"
+      content: "Combine academics, AI awareness, life skills, creativity, and leadership for tomorrow's world."
 
 #service
 service:
   homepage_tab:
-    title: Nurturing Future Leaders with a Strong Foundation
-    description: Empowering students with knowledge, discipline, and a vision for success.
+    title: "Educational Philosophy: Learn. Explore. Innovate. Lead."
+    description: "Our goal is simple: to help every child discover their potential, develop confidence to pursue their dreams, and grow into a responsible, future-ready individual."
     tab_list:
-      - title: Global-Ready Curriculum
-        icon: "Globe" #icon package react-feather-icon
-        image: "/images/globallearning.webp"
-      - title: Safe and Secure Campus
-        icon: "Shield" #icon package react-feather-icon
-        image: "/images/safety.webp"
-      - title: Strong Moral Foundation
-        icon: "Heart" #icon package react-feather-icon
-        image: "/images/moral.webp"
+      - title: "LEARN & EXPLORE"
+        icon: "BookOpen"
+        image: "/images/photos/activities/activity-1.webp"
+      - title: "INNOVATE WITH AI"
+        icon: "Cpu"
+        image: "/images/photos/activities/activity-3.webp"
+      - title: "LEAD WITH VALUES"
+        icon: "Shield"
+        image: "/images/photos/campus/campus-building.webp"
         
   our_service:
-    - title: Academic Excellence, Rooted in Discipline
-      description: Shaping students with strong fundamentals, habits, and results.
-      image: "/images/services.webp"
+    - title: "Admissions Open 2026–27"
+      description: "Give your child a strong academic foundation with future-ready learning, integrated IIT/NEET foundation, technology-enabled education, coding, and holistic development."
+      image: "/images/photos/activities/activity-5.webp"
       list:
-        - Balanced timetable with study and activity periods.
-        - Frequent tests and feedback to track progress.
-        - Guided study hours with teacher assistance.
-    - title: Accountability That Shapes Success
-      description: Structured schedules, regular assessments, and parent updates keep students focused.
-      video:
-        thumbnail: "/images/thumbnail.webp"
-        video_id: "meL6W68xgrc"
+        - "CBSE Affiliated – Affiliation No. 831763 | School Code 47447"
+        - "Nursery to Grade 10 with progressive academic curriculum"
+        - "Integrated IIT / JEE & NEET Foundation with conceptual clarity"
+        - "AI-enabled smart classrooms and computer & coding lab"
+        - "Safe residential hostel with guided study hours & sports facilities"
       button:
         enable: true
-        label: Talk to Our Team
-        link: "/contact"
+        label: "Apply Now for 2026–27"
+        link: "/admissions"
+    - title: "Holistic Campus & Residential Life"
+      description: "BAS provides a structured residential learning environment for students who benefit from an academic routine, supervised study hours, and sports like Skating, Karate, Swimming, and Yoga."
+      image: "/images/photos/campus/campus-view1.webp"
+      list:
+        - "Dedicated science laboratories and modern computer & coding labs"
+        - "Sports & fitness: Karate, Skating, Swimming, Yoga and athletics"
+        - "English communication development & personality grooming"
+        - "Nutritious dining, 24/7 campus security & caring residential wardens"
+      button:
+        enable: true
+        label: "Explore Campus Life"
+        link: "/campus-life"
 
 #testimonial
 testimonial:
-  title: Voices of Trust and Transformation
-  description: Students thrive and parents feel confident — hear what our community says about BAS International School.
+  title: "Voices of Trust and Transformation"
+  description: "Students thrive and parents feel confident — hear what our community says about BAS International School, Muddebihal."
   testimonial_list:
-    - author: Aanya R
+    - author: "Priya Deshpande"
       avatar: "/images/favicon.png"
-      organization: Grade 7
-      rating: five
-      content: BAS makes learning fun! The activities and foundation classes help me understand science and maths better.
-    - author: Nikhil M
+      organization: "Parent"
+      rating: "five"
+      content: "We chose BAS for its strong CBSE academic discipline and NEET foundation. The teachers give individual attention and my child is much more confident."
+    - author: "Nikhil M"
       avatar: "/images/favicon.png"
-      organization: Grade 6 (Residential)
-      rating: five
-      content: I love the hostel life! Teachers are always there to guide us — even during study hours.
-    - author: Priya Deshpande
+      organization: "Grade 8 (Residential)"
+      rating: "five"
+      content: "The hostel life is structured and friendly. Study hours with faculty guidance make difficult concepts in Math and Science easy to understand."
+    - author: "Aanya R"
       avatar: "/images/favicon.png"
-      organization: Parent
-      rating: five
-      content: We chose BAS for its discipline and NEET foundation. My child is more focused and confident now.
+      organization: "Grade 6 Student"
+      rating: "five"
+      content: "Coding, smart classrooms, and sports like skating and karate make learning here so exciting. BAS makes school a place we love coming to."
 ---

@@ -56,31 +56,33 @@ const page_data = {
             <div class="form-group mb-5">
               <label class="form-label !text-white" for="name">Full Name*</label>
               <input
-                class="form-control bg-transparent text-white placeholder-white border-white"
+                class="form-control bg-transparent text-white placeholder-white/60 border-white"
                 type="text"
                 id="name"
-                placeholder="Your Full Name (Required)"
+                name="name"
+                placeholder="Your Full Name"
                 required
               />
             </div>
             <div class="form-group mb-5">
-              <label class="form-label !text-white" for="eamil">Email Adrdess</label>
+              <label class="form-label !text-white" for="email">Email Address</label>
               <input
-                class="form-control bg-transparent text-white placeholder-white border-white"
-                type="text"
+                class="form-control bg-transparent text-white placeholder-white/60 border-white"
+                type="email"
                 id="email"
-                placeholder="Your  Email Address"
+                name="email"
+                placeholder="Your Email Address"
               />
             </div>
             <div class="form-group mb-5">
-              <label class="form-label !text-white" for="eamil">Contact Number*</label>
+              <label class="form-label !text-white" for="phone">Contact Number*</label>
               <input
-                class="form-control bg-transparent text-white placeholder-white border-white"
-                type="text"
+                class="form-control bg-transparent text-white placeholder-white/60 border-white"
+                type="tel"
                 id="phone"
                 name="phone"
-                placeholder="Your Contact Number (Required)"
-                pattern="[6-9]{1}[0-9]{9}"
+                placeholder="10-digit Mobile Number"
+                pattern="[0-9]{10}"
                 maxlength="10"
                 minlength="10"
                 inputmode="numeric"
@@ -88,30 +90,63 @@ const page_data = {
               />
             </div>
             <div class="form-group mb-5">
-            <label class="form-label !text-white" for="reason">Reason/Purpose*</label>
-            <select
-               name="reason"
-               id="reason"
-               class="form-select bg-transparent !text-white placeholder-white border-white"
-               required
-               >
-                <option class="text-primary bg-white" value="">Select reason/purpose</option>
-                <option class="text-primary bg-white" value="dropdown-1">Admission</option>
-                <option class="text-primary bg-white" value="dropdown-2">General Enquiry</option>
-                <option class="text-primary bg-white" value="dropdown-3">Career Enquiry</option>
-             </select>
-          </div>
+              <label class="form-label !text-white" for="reason">Reason / Purpose*</label>
+              <select
+                name="reason"
+                id="reason"
+                class="form-select bg-primary !text-white border-white"
+                required
+              >
+                <option value="">Select reason/purpose</option>
+                <option value="Admission Enquiry">Admission Enquiry 2026–27</option>
+                <option value="Campus Visit">Book Campus Visit</option>
+                <option value="Hostel / Residential Enquiry">Hostel / Residential Enquiry</option>
+                <option value="General Enquiry">General Enquiry</option>
+              </select>
+            </div>
             <div class="form-group mb-5">
-              <label class="form-label !text-white" for="message">Description</label>
-              <textarea class="form-control !text-white" id="message" cols="30" rows="6"
-              ></textarea>
+              <label class="form-label !text-white" for="message">Message</label>
+              <textarea class="form-control !text-white placeholder-white/60 bg-transparent border-white" id="message" name="message" rows="4" placeholder="How can we help you?"></textarea>
             </div>
             <input
-              class="btn btn-white block w-full"
+              class="btn btn-white block w-full py-3 font-bold"
               type="submit"
               value="Send Message"
             />
           </form>
+        </div>
+      </div>
+
+      <!-- School Contact & Location Cards -->
+      <div class="row mt-16 pt-12 border-t border-white/20">
+        <div class="col-12 md:col-4 mb-6">
+          <div class="p-6 bg-white/5 border border-white/10 rounded-2xl h-full">
+            <h4 class="text-xl font-bold text-white mb-2">📍 Location</h4>
+            <p class="text-white/80 text-sm leading-relaxed">
+              Almatti Road, Muddebihal (T),<br>
+              Vijayapura – 586212,<br>
+              Karnataka, India
+            </p>
+          </div>
+        </div>
+        <div class="col-12 md:col-4 mb-6">
+          <div class="p-6 bg-white/5 border border-white/10 rounded-2xl h-full">
+            <h4 class="text-xl font-bold text-white mb-2">📞 Admissions Desk</h4>
+            <p class="text-white/80 text-sm leading-relaxed">
+              <a href="tel:+919035054453" class="hover:underline block">+91 9035 054 453</a>
+              <a href="tel:+919035054454" class="hover:underline block">+91 9035 054 454</a>
+              <span class="text-xs text-white/60 block mt-1">Available Mon - Sat (9 AM - 6 PM)</span>
+            </p>
+          </div>
+        </div>
+        <div class="col-12 md:col-4 mb-6">
+          <div class="p-6 bg-white/5 border border-white/10 rounded-2xl h-full">
+            <h4 class="text-xl font-bold text-white mb-2">✉️ Email & Verification</h4>
+            <p class="text-white/80 text-sm leading-relaxed">
+              <a href="mailto:info.basinternationalschool@gmail.com" class="hover:underline break-all block">info.basinternationalschool@gmail.com</a>
+              <span class="text-xs text-white/60 block mt-1">CBSE Affiliation: 831763 | Code: 47447</span>
+            </p>
+          </div>
         </div>
       </div>
     </div>

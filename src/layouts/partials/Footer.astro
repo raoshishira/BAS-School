@@ -7,6 +7,8 @@ import social from "@/config/social.json";
 import { markdownify } from "@/lib/utils/textConverter";
 const { footer } = menu;
 const { copyright, location, email, phone, footer_description } = config.params;
+const currentYear = new Date().getFullYear().toString();
+const dynamicCopyright = (copyright || "").replace("{year}", currentYear).replace(/\b20\d\d\b/, currentYear);
 ---
 
 <footer class="footer bg-primary text-white">
@@ -68,7 +70,7 @@ const { copyright, location, email, phone, footer_description } = config.params;
     <div
       class="footer-copyright mx-auto border-t border-white/20 pb-10 pt-7 text-center"
     >
-      <p class="content text-white [&_strong]:text-white [&_a]:text-white" set:html={markdownify(copyright)}></p>
+      <p class="content text-white [&_strong]:text-white [&_a]:text-white" set:html={markdownify(dynamicCopyright)}></p>
     </div>
   </div>
 </footer>

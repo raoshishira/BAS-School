@@ -1,0 +1,164 @@
+---
+import Base from "@/layouts/Base.astro";
+import { Image } from "astro:assets";
+
+const levels = [
+  {
+    id: "nursery",
+    badge: "Early Years",
+    title: "Early Years / Nursery",
+    desc: "The early years are the foundation of a child's educational journey. Learning encourages children through play-based activities, stories, early numeracy, language development, creative expression, motor-skill development, and positive social interaction.",
+    points: [
+      "Play-based sensory and cognitive activities",
+      "Early numeracy and phonetic language development",
+      "Creative expression through music, rhymes, and art",
+      "Nurturing, safe, and child-friendly classroom spaces"
+    ],
+    image: "/images/photos/activities/activity-3.webp"
+  },
+  {
+    id: "primary",
+    badge: "Grades 1 to 5",
+    title: "Primary School",
+    desc: "The primary years focus on strong reading and writing skills, mathematical thinking, scientific curiosity, communication, creativity, general awareness, collaboration, and positive learning habits.",
+    points: [
+      "Fundamental mastery in reading, writing, and language",
+      "Experiential mathematics and interactive science discovery",
+      "Technology integration and introductory coding logic",
+      "Confidence building through class presentations and clubs"
+    ],
+    image: "/images/photos/activities/activity-4.webp"
+  },
+  {
+    id: "middle",
+    badge: "Grades 6 to 8",
+    title: "Middle School",
+    desc: "Middle school marks the transition toward deeper conceptual learning. Students develop analytical thinking, scientific reasoning, mathematical problem-solving, digital literacy, communication, research skills, leadership, and time management.",
+    points: [
+      "Deep conceptual clarity across Physics, Chemistry, Biology & Math",
+      "Integrated foundation modules preparing for competitive exams",
+      "Computer lab sessions, digital literacy, and coding projects",
+      "Regular assessments and structured academic feedback"
+    ],
+    image: "/images/photos/activities/activity-6.webp"
+  },
+  {
+    id: "secondary",
+    badge: "Grades 9 & 10",
+    title: "Secondary School",
+    desc: "Secondary education focuses on academic depth, CBSE examination readiness, and future pathways, with structured support in Mathematics, Science, Languages, Social Science, technology, communication, and competitive-exam foundations.",
+    points: [
+      "Rigorous CBSE board exam curriculum alignment and practice",
+      "Intensive IIT-JEE and NEET foundation coaching modules",
+      "Laboratory practicals and scientific experimentation",
+      "Individual mentoring, doubt-clearing sessions, and career orientation"
+    ],
+    image: "/images/photos/activities/activity-7.webp"
+  }
+];
+
+const pillars = [
+  {
+    id: "cbse",
+    title: "CBSE Curriculum Excellence",
+    desc: "BAS delivers the CBSE curriculum through concept-based teaching, classroom interaction, practical activities, periodic assessments, continuous feedback, and age-appropriate technology integration."
+  },
+  {
+    id: "communication",
+    title: "English Communication Skills",
+    desc: "Students develop spoken English proficiency, vocabulary, pronunciation, public speaking, presentation abilities, group discussions, and the confidence to communicate articulately in global settings."
+  },
+  {
+    id: "support",
+    title: "Assessment & Academic Support",
+    desc: "Regular assessments, detailed academic feedback, guided study hours, subject remediation support, continuous parent communication, and individual progress tracking ensure every student thrives."
+  }
+];
+---
+
+<Base
+  title="Academics"
+  meta_title="Academics | CBSE Curriculum Nursery to Grade 10 | BAS Muddebihal"
+  description="Explore academic excellence at BAS International School, Muddebihal. CBSE curriculum from Nursery to Grade 10 with concept-based teaching and English communication."
+  image="/images/photos/activities/activity-3.webp"
+>
+  <!-- Hero Section -->
+  <section class="py-16 bg-primary text-white border-b border-white/10">
+    <div class="container text-center" data-fade>
+      <span class="text-xs uppercase tracking-widest bg-white/15 px-4 py-1.5 rounded-full inline-block mb-4 font-semibold">
+        CBSE Affiliated No. 831763 | Nursery to 10th Standard
+      </span>
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight">Academic Journey at BAS</h1>
+      <p class="mt-4 text-base md:text-lg max-w-3xl mx-auto text-white/90">
+        Our academic framework is designed to provide students with strong foundations while encouraging curiosity, conceptual understanding, independent thinking, and real-world application.
+      </p>
+    </div>
+  </section>
+
+  <!-- Level Sections -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container space-y-20">
+      {levels.map((lvl, index) => (
+        <div id={lvl.id} class={`row items-center gap-10 ${index % 2 !== 0 ? "lg:flex-row-reverse" : ""}`} data-fade>
+          <div class="lg:col-6">
+            <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">{lvl.badge}</span>
+            <h2 class="text-2xl md:text-4xl font-bold mt-3 mb-4">{lvl.title}</h2>
+            <p class="text-white/90 leading-relaxed mb-6 text-base md:text-lg">{lvl.desc}</p>
+            <ul class="space-y-3">
+              {lvl.points.map((pt) => (
+                <li class="flex items-start">
+                  <span class="text-white mr-3 font-bold">✓</span>
+                  <span class="text-white/85 text-sm md:text-base">{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="lg:col-6">
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-white/15 aspect-[4/3]">
+              <img
+                src={lvl.image}
+                alt={lvl.title}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Pillars Section -->
+  <section class="py-16 bg-primary/95 text-white border-t border-white/10">
+    <div class="container">
+      <div class="text-center max-w-2xl mx-auto mb-12" data-fade>
+        <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">Core Framework</span>
+        <h2 class="text-3xl font-bold mt-3">Curriculum & Learning Methodology</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {pillars.map((p) => (
+          <div id={p.id} class="p-8 bg-white/5 border border-white/10 rounded-2xl flex flex-col justify-between hover:border-white/30 transition-all" data-fade>
+            <div>
+              <h3 class="text-2xl font-bold mb-4">{p.title}</h3>
+              <p class="text-white/85 leading-relaxed text-sm md:text-base">{p.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-primary border-t border-white/10 text-white text-center">
+    <div class="container max-w-3xl" data-fade>
+      <h2 class="text-3xl font-bold mb-4">Give Your Child the BAS Advantage</h2>
+      <p class="text-white/80 mb-8">
+        Admissions are open for Nursery to Grade 10 for the 2026–27 academic year.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/admissions" class="btn btn-white">Apply for Admission</a>
+        <a href="/programs" class="btn btn-white bg-transparent border-white text-white hover:bg-white hover:text-primary">Explore Programs</a>
+      </div>
+    </div>
+  </section>
+</Base>

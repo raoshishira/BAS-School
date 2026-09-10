@@ -1,0 +1,139 @@
+---
+import Base from "@/layouts/Base.astro";
+
+const programs = [
+  {
+    id: "iit-jee",
+    title: "Integrated IIT / JEE Foundation",
+    tagline: "Build the concepts today that shape the careers of tomorrow.",
+    badge: "Engineering & Pure Sciences",
+    desc: "Competitive-exam success begins with strong fundamentals. BAS's integrated IIT/JEE foundation approach focuses on deep conceptual clarity, mathematics reasoning, physics intuition, and chemistry fundamentals through regular problem-solving and structured practice.",
+    highlights: [
+      "Integrated into the daily timetable without overburdening students",
+      "Concept clarity in Physics, Chemistry, and Advanced Mathematics",
+      "Analytical reasoning and Olympiad-style problem solving",
+      "Periodic mock assessments with diagnostic performance reviews"
+    ],
+    image: "/images/photos/activities/activity-8.webp"
+  },
+  {
+    id: "neet",
+    title: "Integrated NEET Foundation",
+    tagline: "Strong science foundations for future medical aspirations.",
+    badge: "Medical & Life Sciences",
+    desc: "BAS's integrated NEET foundation approach is designed to strengthen students' understanding of core scientific concepts from their school years. Focus areas include Biology, Physics, Chemistry, concept-based learning, problem-solving, regular assessments, and scientific thinking.",
+    highlights: [
+      "In-depth focus on biological concepts, diagrams, and terminology",
+      "Solid groundwork in physical and chemical sciences",
+      "Application-oriented learning connected to real-world healthcare",
+      "Continuous mentoring to cultivate scientific discipline"
+    ],
+    image: "/images/photos/activities/activity-9.webp"
+  },
+  {
+    id: "rqb",
+    title: "RQB – Rural Quota Benefit",
+    tagline: "Bridging the urban-rural divide through world-class education.",
+    badge: "Empowerment & Accessibility",
+    desc: "BAS International School is committed to expanding access to quality CBSE education for students from rural communities. The RQB initiative provides deserving rural students with specialized academic assistance, hostel support, and access to state-of-the-art learning resources.",
+    highlights: [
+      "Promoting high-standard CBSE schooling in North Karnataka",
+      "Dedicated counselling for students transitioning to English-medium learning",
+      "Special fee assistance and scholarship guidance as per verified school policies",
+      "Comprehensive boarding care in a nurturing, disciplined environment"
+    ],
+    image: "/images/photos/activities/activity-10.webp"
+  },
+  {
+    id: "future-ready",
+    title: "Future-Ready Education & Coding",
+    tagline: "Equipping children with digital literacy, AI awareness, and life skills.",
+    badge: "21st Century Skills",
+    desc: "Future-ready education at BAS combines academic foundations with digital literacy, AI awareness, coding, communication, creativity, collaboration, leadership, and problem-solving.",
+    highlights: [
+      "Hands-on Computer & Coding Lab with age-appropriate programming",
+      "Introduction to Artificial Intelligence, logic building, and computational thinking",
+      "Public speaking, debits, and collaborative group discussions",
+      "Values-based character development and leadership projects"
+    ],
+    image: "/images/photos/activities/activity-11.webp"
+  }
+];
+---
+
+<Base
+  title="Specialized Programs"
+  meta_title="Integrated IIT / JEE & NEET Foundation | BAS International School"
+  description="Explore specialized academic programs at BAS: Integrated IIT/JEE & NEET Foundation, RQB (Rural Quota Benefit), and Future-Ready AI & Coding education."
+  image="/images/photos/activities/activity-8.webp"
+>
+  <!-- Hero Section -->
+  <section class="py-16 bg-primary text-white border-b border-white/10">
+    <div class="container text-center" data-fade>
+      <span class="text-xs uppercase tracking-widest bg-white/15 px-4 py-1.5 rounded-full inline-block mb-4 font-semibold">
+        Excellence Beyond Textbooks
+      </span>
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight">Specialized Academic Programs</h1>
+      <p class="mt-4 text-base md:text-lg max-w-3xl mx-auto text-white/90">
+        Empowering young minds with integrated competitive foundations, digital literacy, and inclusive education initiatives.
+      </p>
+    </div>
+  </section>
+
+  <!-- Programs List -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container space-y-20">
+      {programs.map((prog, index) => (
+        <div id={prog.id} class={`row items-center gap-12 ${index % 2 !== 0 ? "lg:flex-row-reverse" : ""}`} data-fade>
+          <div class="lg:col-6">
+            <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">{prog.badge}</span>
+            <h2 class="text-2xl md:text-4xl font-bold mt-3 mb-2">{prog.title}</h2>
+            <p class="text-white/80 font-medium italic mb-4 text-sm md:text-base">{prog.tagline}</p>
+            <p class="text-white/90 leading-relaxed mb-6 text-base md:text-lg">{prog.desc}</p>
+            <ul class="space-y-3">
+              {prog.highlights.map((h) => (
+                <li class="flex items-start">
+                  <span class="text-white mr-3 font-bold">✓</span>
+                  <span class="text-white/85 text-sm md:text-base">{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="lg:col-6">
+            <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/15 aspect-[4/3]">
+              <img
+                src={prog.image}
+                alt={prog.title}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Notice & Compliance Guardrail -->
+  <section class="py-12 bg-primary/95 text-white border-t border-white/10">
+    <div class="container max-w-4xl text-center" data-fade>
+      <div class="p-6 bg-white/5 rounded-2xl border border-white/10 text-sm text-white/80 leading-relaxed">
+        <strong>Important School Policy Note:</strong> Integrated competitive foundations are designed to build strong subject concepts from school years. Official eligibility, fee details, and terms for RQB benefits are verified and provided during direct admissions counselling.
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-primary border-t border-white/10 text-white text-center">
+    <div class="container max-w-3xl" data-fade>
+      <h2 class="text-3xl font-bold mb-4">Prepare for Tomorrow's Opportunities</h2>
+      <p class="text-white/80 mb-8">
+        Admissions are open for 2026–27. Enquire about our Integrated IIT/NEET and Future-Ready curriculum today.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/admissions" class="btn btn-white">Apply for 2026–27</a>
+        <a href="/contact" class="btn btn-white bg-transparent border-white text-white hover:bg-white hover:text-primary">Talk to Admissions</a>
+      </div>
+    </div>
+  </section>
+</Base>

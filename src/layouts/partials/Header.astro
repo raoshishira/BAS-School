@@ -110,34 +110,58 @@ const { pathname } = Astro.url;
           </>
         ))
       }
-      <!-- <li class="nav-item mt-2 lg:hidden">
-        <a class="btn btn-white btn-sm border-border" href="/contact">Contact Us</a>
-      </li> -->
+      <li class="nav-item mt-4 lg:hidden">
+        <a class="btn btn-white btn-sm w-full text-center" href="/admissions">Apply Now</a>
+      </li>
     </ul>
-    <!-- <div class="order-1 ml-auto hidden items-center md:order-2 md:ml-0 lg:flex">
-      <a class="btn btn-white btn-sm" href="/signin"> Contact Us</a>
-    </div> -->
+    <div class="order-1 ml-auto hidden items-center md:order-2 md:ml-0 lg:flex gap-3">
+      <a class="btn btn-white btn-sm" href="/admissions">Apply Now</a>
+    </div>
   </nav>
 </header>
 
 <script is:inline>
-  document.addEventListener("astro:page-load", () => {
+  function setupNav() {
+    const navToggle = document.getElementById("nav-toggle");
+    const showButton = document.getElementById("show-button");
+    const hideButton = document.getElementById("hide-button");
+    const navMenu = document.getElementById("nav-menu");
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener("change", () => {
+        if (navToggle.checked) {
+          navMenu.classList.remove("hidden");
+          if (showButton) showButton.classList.add("hidden");
+          if (hideButton) hideButton.classList.remove("hidden");
+        } else {
+          navMenu.classList.add("hidden");
+          if (showButton) showButton.classList.remove("hidden");
+          if (hideButton) hideButton.classList.add("hidden");
+        }
+      });
+    }
+
     document.querySelectorAll(".dropdown-button").forEach((button) => {
       button.addEventListener("click", (e) => {
-        const dropdown = e.target.nextElementSibling;
-
-        dropdown.classList.toggle("hidden");
+        const dropdown = button.querySelector("#dropdown");
+        if (dropdown) {
+          dropdown.classList.toggle("hidden");
+        }
       });
     });
 
-    // Sticky header functionality
     const header = document.querySelector(".header");
     window.addEventListener("scroll", () => {
-      if (window.scrollY > 0) {
-        header.classList.add("header-sticky");
-      } else {
-        header.classList.remove("header-sticky");
+      if (header) {
+        if (window.scrollY > 0) {
+          header.classList.add("header-sticky");
+        } else {
+          header.classList.remove("header-sticky");
+        }
       }
     });
-  });
+  }
+
+  document.addEventListener("astro:page-load", setupNav);
+  document.addEventListener("DOMContentLoaded", setupNav);
 </script>

@@ -1,0 +1,275 @@
+---
+import Base from "@/layouts/Base.astro";
+import config from "@/config/config.json";
+
+const { contact_form_action } = config.params;
+
+const steps = [
+  { step: "01", title: "Submit Enquiry", desc: "Fill in the online admission enquiry form or connect directly with our admissions desk via phone or WhatsApp." },
+  { step: "02", title: "Counselling & Guidance", desc: "Our counsellors discuss academic goals, grade readiness, day-scholar/hostel preferences, and RQB benefits." },
+  { step: "03", title: "Campus Tour & Visit", desc: "Parents and students visit our Muddebihal campus to inspect smart classrooms, laboratories, hostel, and sports grounds." },
+  { step: "04", title: "Assessment & Interaction", desc: "An age-appropriate interaction or baseline assessment to understand the child's learning strengths." },
+  { step: "05", title: "Document Verification", desc: "Submit student birth certificate, previous school records/TC, address proofs, and photos." },
+  { step: "06", title: "Formalities & Confirmation", desc: "Complete admission registration and secure seat allocation for the 2026–27 academic session." }
+];
+
+const faqs = [
+  { q: "Is BAS International School CBSE affiliated?", a: "Yes. BAS International School is affiliated to CBSE, New Delhi with Affiliation No. 831763 and School Code 47447." },
+  { q: "Which grades are offered at BAS?", a: "We offer comprehensive schooling from Nursery up to Grade 10." },
+  { q: "Does BAS provide integrated IIT/JEE and NEET Foundation?", a: "Yes. BAS provides integrated school-level foundations designed to build conceptual depth in Mathematics and Science." },
+  { q: "Are residential (hostel) options available?", a: "Yes. BAS offers both Day-Scholar and safe, well-equipped Residential boarding facilities with supervised study hours." },
+  { q: "What is the RQB (Rural Quota Benefit)?", a: "BAS is dedicated to supporting students from rural backgrounds with specialized learning support and quota benefits as per school guidelines." },
+  { q: "How can parents visit the campus?", a: "Parents are warmly welcome to visit our campus at Almatti Road, Muddebihal. You can book an appointment using the form below or call +91 9035 054 454." }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((item) => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.a
+    }
+  }))
+};
+---
+
+<Base
+  title="Admissions 2026–27"
+  meta_title="Admissions Open 2026–27 | BAS International School Muddebihal"
+  description="Apply for admissions 2026-27 at BAS International School, Muddebihal. CBSE curriculum from Nursery to Grade 10, Integrated IIT/NEET foundation, and residential facilities."
+  image="/images/photos/campus/campus-aerial.webp"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <!-- Hero Section -->
+  <section class="py-16 bg-primary text-white border-b border-white/10">
+    <div class="container text-center" data-fade>
+      <span class="text-xs uppercase tracking-widest bg-white/15 px-4 py-1.5 rounded-full inline-block mb-4 font-semibold">
+        Admissions Open for Academic Year 2026–27
+      </span>
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight">Give Your Child a Future-Ready Foundation</h1>
+      <p class="mt-4 text-base md:text-lg max-w-3xl mx-auto text-white/90">
+        Nursery to Grade 10 | AI-Enabled Learning | Integrated IIT/NEET Foundation | Coding & Innovation | English Communication | Residential & Day School
+      </p>
+    </div>
+  </section>
+
+  <!-- Admission Steps -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container">
+      <div class="text-center max-w-2xl mx-auto mb-12" data-fade>
+        <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">Clear & Simple</span>
+        <h2 class="text-3xl font-bold mt-3">Admission Process</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {steps.map((s) => (
+          <div class="p-6 bg-white/5 border border-white/10 rounded-2xl flex flex-col justify-between hover:bg-white/10 transition-all" data-fade>
+            <div>
+              <div class="text-3xl font-black text-white/40 mb-3">{s.step}</div>
+              <h3 class="text-xl font-bold mb-2 text-white">{s.title}</h3>
+              <p class="text-white/80 text-sm leading-relaxed">{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Form & Why Choose BAS -->
+  <section class="py-16 bg-primary/95 text-white border-y border-white/10">
+    <div class="container">
+      <div class="row items-start gap-12">
+        <!-- Highlights Column -->
+        <div class="lg:col-6" data-fade>
+          <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">Why Choose BAS</span>
+          <h2 class="text-3xl font-bold mt-3 mb-6">Invest in a Foundation That Lasts a Lifetime</h2>
+          <div class="space-y-4 text-white/90 leading-relaxed text-sm md:text-base">
+            <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+              <strong class="text-white block text-lg mb-1">CBSE Affiliated Curriculum</strong>
+              Rigorous, nationally recognized academic standards fostering conceptual mastery and competitive readiness.
+            </div>
+            <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+              <strong class="text-white block text-lg mb-1">AI-Enabled Smart Digital Classrooms</strong>
+              Visual and interactive learning technologies making every concept intuitive and engaging.
+            </div>
+            <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+              <strong class="text-white block text-lg mb-1">Early IIT & NEET Foundations</strong>
+              Preparing students from early middle school with logical reasoning, science practicals, and Olympiad practice.
+            </div>
+            <div class="p-4 bg-white/5 rounded-xl border border-white/10">
+              <strong class="text-white block text-lg mb-1">Residential & Day Scholar Options</strong>
+              Modern hostels with supervised evening study hours, wholesome nutrition, and round-the-clock safety.
+            </div>
+          </div>
+        </div>
+
+        <!-- Enquiry Form Column -->
+        <div class="lg:col-6" data-fade>
+          <div class="bg-white/5 border border-white/15 rounded-3xl p-8 shadow-2xl">
+            <h3 class="text-2xl font-bold mb-2 text-white">Admissions Enquiry 2026–27</h3>
+            <p class="text-sm text-white/80 mb-6">Fill out the quick form below and our admissions counsellor will call you back.</p>
+
+            <form action={contact_form_action} method="POST" class="space-y-4">
+              <input type="hidden" name="access_key" value="c0f8f35a-3868-42fe-9bbb-8ea639d7f6ec" />
+              <input type="hidden" name="subject" value="New Admission Enquiry 2026-27" />
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Parent Name*</label>
+                <input type="text" name="parent_name" required placeholder="Your Full Name" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Mobile Number*</label>
+                  <input type="tel" name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Student Name*</label>
+                  <input type="text" name="student_name" required placeholder="Child's Name" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Grade Applying For*</label>
+                  <select name="grade" required class="w-full bg-primary border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white">
+                    <option value="">Select Grade</option>
+                    <option value="Nursery">Nursery / Early Years</option>
+                    <option value="LKG">LKG</option>
+                    <option value="UKG">UKG</option>
+                    <option value="Grade 1">Grade 1</option>
+                    <option value="Grade 2">Grade 2</option>
+                    <option value="Grade 3">Grade 3</option>
+                    <option value="Grade 4">Grade 4</option>
+                    <option value="Grade 5">Grade 5</option>
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Mode*</label>
+                  <select name="mode" required class="w-full bg-primary border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white">
+                    <option value="Day Scholar">Day Scholar</option>
+                    <option value="Residential (Hostel)">Residential (Hostel)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Preferred Visit Date*</label>
+                  <input type="date" name="preferred_date" required class="w-full bg-primary border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Time Slot*</label>
+                  <select name="preferred_time_slot" required class="w-full bg-primary border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white">
+                    <option value="">Select Time Slot</option>
+                    <option value="Morning (09:30 AM - 11:30 AM)">Morning (09:30 AM - 11:30 AM)</option>
+                    <option value="Afternoon (11:30 AM - 01:30 PM)">Afternoon (11:30 AM - 01:30 PM)</option>
+                    <option value="Evening (02:30 PM - 05:00 PM)">Evening (02:30 PM - 05:00 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Location / City*</label>
+                <input type="text" name="location" required placeholder="e.g. Muddebihal, Vijayapura, etc." class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Message / Questions</label>
+                <textarea name="message" rows="3" placeholder="Tell us any queries regarding admissions, transport or RQB..." class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-white w-full py-3 mt-2 text-center font-bold">Confirm Campus Visit / Admission Enquiry</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parseable Fee Structure for Parents & AI Agents -->
+  <section class="py-16 bg-primary text-white border-b border-white/10">
+    <div class="container max-w-5xl" data-fade>
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">Transparent & Affordable</span>
+        <h2 class="text-3xl font-bold mt-3">Indicative Fee Structure (2026–27)</h2>
+        <p class="mt-2 text-white/80">Directional annual academic and boarding fees for parents and evaluation.</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse border border-white/15 rounded-xl overflow-hidden bg-white/5">
+          <thead>
+            <tr class="bg-white/10 text-white font-bold text-sm md:text-base border-b border-white/15">
+              <th class="p-4">Academic Level</th>
+              <th class="p-4">Grades</th>
+              <th class="p-4">Annual Day Scholar Fee</th>
+              <th class="p-4">Residential / Boarding Add-on</th>
+              <th class="p-4">Key Inclusions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-sm md:text-base text-white/90">
+            <tr>
+              <td class="p-4 font-semibold">Early Childhood</td>
+              <td class="p-4">Nursery, LKG, UKG</td>
+              <td class="p-4 font-bold text-white">₹25,000 – ₹35,000</td>
+              <td class="p-4 text-white/60">Not Applicable</td>
+              <td class="p-4 text-white/80">Play activities, phonetic kits, smart classes</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold">Primary School</td>
+              <td class="p-4">Grades 1 to 5</td>
+              <td class="p-4 font-bold text-white">₹35,000 – ₹48,000</td>
+              <td class="p-4 font-bold text-white">+₹60,000 / year</td>
+              <td class="p-4 text-white/80">CBSE books, sports, computer lab & coding</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold">Middle School</td>
+              <td class="p-4">Grades 6 to 8</td>
+              <td class="p-4 font-bold text-white">₹45,000 – ₹60,000</td>
+              <td class="p-4 font-bold text-white">+₹70,000 / year</td>
+              <td class="p-4 text-white/80">Integrated IIT/NEET foundation, science labs</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold">Secondary School</td>
+              <td class="p-4">Grades 9 & 10</td>
+              <td class="p-4 font-bold text-white">₹55,000 – ₹75,000</td>
+              <td class="p-4 font-bold text-white">+₹80,000 / year</td>
+              <td class="p-4 text-white/80">Board exams, intensive foundation, lab practicals</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-white/70 mt-4 text-center">
+        *Special subsidies and scholarships apply for eligible rural community candidates under the RQB (Rural Quota Benefit). Complete fee breakdown is verified with official school accounts during consultation.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container max-w-4xl">
+      <div class="text-center mb-12" data-fade>
+        <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">Got Questions?</span>
+        <h2 class="text-3xl font-bold mt-3">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4" data-fade>
+        {faqs.map((faq) => (
+          <div class="p-6 bg-white/5 border border-white/10 rounded-2xl">
+            <h3 class="text-lg font-bold text-white mb-2">{faq.q}</h3>
+            <p class="text-white/80 text-sm md:text-base leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

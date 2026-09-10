@@ -29,17 +29,17 @@
   },
 
   "params": {
-    "footer_description": "BAS International School | Day Scholar and Residential | IIT-JEE & NEET Foundation | Junior IAS",
+    "footer_description": "BAS International School | A Future-Ready CBSE School in Muddebihal | Nursery to Grade 10 | AI-Enabled Learning | Integrated IIT/NEET Foundation | Coding & Innovation | English Communication | Residential & Day School",
     "email": "info.basinternationalschool@gmail.com",
-    "location": "Almatti Road, Muddebihal (T), Vijayapura - 586212",
+    "location": "Almatti Road, Muddebihal (T), Vijayapura – 586212, Karnataka",
     "phone": "+91 9035 054 454",
     "contact_form_action": "https://api.web3forms.com/submit",
-    "copyright": "Developed and Maintained by [Think Unlimited](https://thinkunlimited.in)"
+    "copyright": "© {year} BAS International School. All rights reserved."
   },
 
   "metadata": {
-    "meta_author": "BAS Education Society",
-    "meta_image": "/images/hero_image.png",
-    "meta_description": "BAS International School in Muddebihal offers CBSE syllabus with IIT-JEE & NEET Foundation and Junior IAS programs. Day Scholar and Residential facilities available. Enroll for a future-ready education."
+    "meta_author": "ThinkUnlimited.in",
+    "meta_image": "/images/photos/campus/campus-aerial.webp",
+    "meta_description": "BAS International School in Muddebihal offers CBSE education from Nursery to Grade 10 with AI-enabled learning, Integrated IIT & NEET Foundation, coding, and residential & day-scholar facilities. Affiliation No. 831763."
   }
 }

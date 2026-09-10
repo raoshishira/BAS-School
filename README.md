@@ -2,91 +2,74 @@
 <p align=center>Developed by <a href="https://thinkunlimited.in">Think Unlimited</a> using Astro, React, and Tailwind CSS</p>
 
 <p align=center>
-  <img src="https://img.shields.io/static/v1?label=ASTRO&message=5.x&color=orange&logo=astro" />
+  <img src="https://img.shields.io/static/v1?label=ASTRO&message=7.x&color=orange&logo=astro" />
   <img src="https://img.shields.io/static/v1?label=Tailwind&message=4.x&color=blue&logo=tailwindcss" />
   <img src="https://img.shields.io/static/v1?label=React&message=19.x&color=blue&logo=react" />
+  <img src="https://img.shields.io/static/v1?label=Vulnerabilities&message=0&color=brightgreen" />
 </p>
 
 ## 📖 Project Overview
 
-This is the official website for **BAS International School** (Muddebihal), designed to provide information about admissions, academics, facilities, and mandatory disclosures. The project is a highly optimized, SEO-friendly static site built with **Astro**.
+This is the official website for **BAS International School** (Muddebihal, Vijayapura, Karnataka). Affiliated to CBSE, New Delhi (Affiliation No. 831763, School Code 47447). The platform offers a complete, future-ready admissions and trust-building platform supporting day-scholar and residential boarding options.
 
 ## 📌 Key Features
 
-- **🚀 High Performance:** Static site generation (SSG) ensures blazing fast load times (95+ Google PageSpeed Score).
-- **🔍 SEO Optimized:** 
-  - Comprehensive meta tags (Title, Description, OG Tags).
-  - **Structured Data (JSON-LD):** Integrated `School` schema for better search engine visibility.
-  - **Sitemap:** Auto-generated `sitemap-index.xml`.
-  - **Robots.txt:** Configured for proper indexing.
-- **🎨 Modern Design:** Built with Tailwind CSS for a responsive, mobile-first UI.
-- **📱 Responsive:** Fully functional across Desktops, Tablets, and Mobile devices.
-- **⚙️ Configurable:** Site settings, menus, and social links are managed via JSON configuration files (`src/config/`).
-- **📝 Content Management:** Content is managed via Markdown/MDX files in `src/content/`.
+- **🚀 Modern & Secure:** Built on **Astro v7.3.2** with zero vulnerabilities (`npm audit` clean).
+- **🔍 SEO & AI Agent Ready:** 
+  - Comprehensive meta tags (Title, Description, OG, Twitter).
+  - **Schema.org Graph:** Rich JSON-LD with `School`, `WebSite`, `Service` catalogs (IIT-JEE, NEET, RQB, Tours), `Offer` pricing, `FAQPage`, `OpeningHoursSpecification`, `GeoCoordinates`, and `AggregateRating`.
+  - **AI Agent Discovery:** Public `/llms.txt` and markdown twins in `/md/` for token-efficient agent ingestion.
+  - **Interactive Tour Scheduler:** Online booking with date and time-slot selection.
+  - **Parseable Fee Structure:** Transparent directional pricing table for parents and crawlers.
+- **🎨 Modern Design & Compressed Media:** Built with Tailwind CSS and high-resolution photoshoot assets compressed via ImageMagick (`.webp`).
+- **📱 Responsive & Fast:** Mobile-first navigation with clean dropdown menus.
+- **📅 Dynamic Copyright:** Auto-updates copyright year in the footer dynamically.
 
 ## 📂 Site Structure & Pages
 
-The following pages are active and maintained:
-
-
-- **🏠 Home:** (`/`) - Landing page with banner, key features, services, and testimonials.
-- **👤 About Us:** (`/about`) - Information about the school's mission, vision, and gallery.
-- **🌟 Amenities:** (`/features`) - Details about infrastructure and facilities.
-- **📜 Mandatory Disclosures:** (`/mandatory-disclosures`) - Regulatory documents and certificates.
-- **📞 Contact:** (`/contact`) - Contact details and inquiry form.
-- **🚫 404:** Custom "Page Not Found" experience.
-
-> **Note:** Unused templates (Pricing, Blog, Careers, Login/Signup) have been removed to keep the codebase clean and lightweight.
+- **🏠 Home:** (`/`) - Hero banner, admissions 2026–27 announcement, "Why BAS", educational philosophy, campus showcase, and testimonials.
+- **👤 About Us:** (`/about`) - School background, vision & mission, leadership team (Founder, VP, MDs, Ambassador), and Principal's message.
+- **🎓 Academics:** (`/academics`) - Early Years / Nursery, Primary, Middle, Secondary, CBSE curriculum delivery, and English communication skills.
+- **🚀 Programs:** (`/programs`) - Integrated IIT/JEE Foundation, Integrated NEET Foundation, RQB (Rural Quota Benefit), and Future-Ready AI & Coding.
+- **🏟️ Campus Life:** (`/campus-life`) - Smart classrooms, science & coding laboratories, library, sports, karate, skating rink, swimming, and yoga.
+- **🏡 Residential School:** (`/residential`) - Boarding facilities, hostel care, safety & security, and detailed student daily routine schedule.
+- **📝 Admissions 2026–27:** (`/admissions`) - 6-step admission guide, tour booking scheduler, parseable fee table, and admissions FAQs.
+- **📸 Gallery:** (`/gallery`) - Visual memories across Annual Day, sports events, cultural performances, and classroom learning.
+- **📜 Mandatory Disclosures:** (`/mandatory-disclosures`) - CBSE mandatory compliance certificates and governance documents.
+- **📞 Contact Us:** (`/contact`) - Interactive inquiry form, phone lines (`+91 9035 054 453 / 54`), location details, and email.
 
 ## 🛠️ Tech Stack
 
-- **Framework:** [Astro](https://astro.build/)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Components:** [React](https://reactjs.org/) (for interactive elements)
-- **Content:** MDX & Markdown
-- **Package Manager:** NPM / Yarn
+- **Framework:** [Astro](https://astro.build/) (v7.x)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) (v4.x)
+- **Components:** [React](https://reactjs.org/) (v19.x)
+- **Images:** WebP optimized with ImageMagick
+- **Package Manager:** NPM
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js (LTS version recommended)
-- NPM or Yarn
+- Node.js (v20+ LTS recommended)
+- NPM
 
-### Installation
+### Installation & Run
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd BAS-School
-   ```
-
-2. **Install dependencies:**
+1. **Install dependencies:**
    ```bash
    npm install
    ```
 
-3. **Start the development server:**
+2. **Start development server:**
    ```bash
    npm run dev
    ```
-   The site will be available at `http://localhost:4321`.
 
-## 🏗️ Building for Production
+3. **Build for production:**
+   ```bash
+   npm run build
+   ```
 
-To create an optimized production build:
+## 📝 Attribution & License
 
-```bash
-npm run build
-```
-The output will be generated in the `dist/` directory, ready for deployment (e.g., Netlify, Vercel, or standard web hosting).
-
-## 🐞 Project Maintenance
-
-- **Configuration:** Update site metadata, social links, and menus in `src/config/`.
-- **Content:** Update page text and images in `src/content/`.
-- **Styling:** Global styles are in `src/styles/`.
-
-## 📝 License
-
-Developed and Maintained by [Think Unlimited](https://thinkunlimited.in).
+Developed and Maintained by [Think Unlimited](https://thinkunlimited.in). All rights reserved.

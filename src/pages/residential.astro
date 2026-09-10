@@ -1,0 +1,121 @@
+---
+import Base from "@/layouts/Base.astro";
+
+const residentialFeatures = [
+  {
+    title: "Structured Study Hours",
+    icon: "📖",
+    desc: "Dedicated morning and evening study periods supervised by resident subject teachers to clarify doubts and reinforce daily lessons."
+  },
+  {
+    title: "Academic Mentorship",
+    icon: "👨‍🏫",
+    desc: "Personalized guidance and continuous feedback to help students overcome academic hurdles and excel in CBSE and foundation exams."
+  },
+  {
+    title: "Safe & Disciplined Routine",
+    icon: "⏰",
+    desc: "A well-balanced timetable covering academics, sports, recreation, wholesome meals, and restorative sleep habits."
+  },
+  {
+    title: "Recreation & Physical Fitness",
+    icon: "⚽",
+    desc: "Regular sports sessions including karate, skating, athletics, indoor games, and yoga to keep students energetic and healthy."
+  },
+  {
+    title: "Student Care & Well-being",
+    icon: "🛡️",
+    desc: "Caring resident wardens, clean hygienic dormitories, medical support, and a supportive family atmosphere."
+  },
+  {
+    title: "24/7 Campus Safety & Security",
+    icon: "🔒",
+    desc: "Round-the-clock security personnel, CCTV monitored campus boundaries, and strict visitor verification protocols."
+  }
+];
+
+const dailySchedule = [
+  { time: "05:30 AM - 06:30 AM", activity: "Wake up, Morning Yoga / Physical Fitness" },
+  { time: "06:30 AM - 07:30 AM", activity: "Morning Guided Study & Revision" },
+  { time: "07:30 AM - 08:30 AM", activity: "Bath, Grooming & Healthy Breakfast" },
+  { time: "08:30 AM - 03:30 PM", activity: "Regular School Classes & Laboratory Practicals" },
+  { time: "03:30 PM - 04:30 PM", activity: "Evening Refreshments & Relaxation" },
+  { time: "04:30 PM - 06:00 PM", activity: "Outdoor Sports, Skating & Activities" },
+  { time: "06:00 PM - 08:00 PM", activity: "Supervised Evening Study Hours & Homework" },
+  { time: "08:00 PM - 09:00 PM", activity: "Nutritious Dinner & Social Interaction" },
+  { time: "09:00 PM - 10:00 PM", activity: "Personal Reading & Lights Out" }
+];
+---
+
+<Base
+  title="Residential School"
+  meta_title="Residential School & Hostel | BAS International School Muddebihal"
+  description="Discover the safe, disciplined residential boarding facility at BAS International School, Muddebihal. Structured study hours, dedicated care, and sports."
+  image="/images/photos/campus/campus-view1.webp"
+>
+  <!-- Hero Section -->
+  <section class="py-16 bg-primary text-white border-b border-white/10">
+    <div class="container text-center" data-fade>
+      <span class="text-xs uppercase tracking-widest bg-white/15 px-4 py-1.5 rounded-full inline-block mb-4 font-semibold">
+        A Home Away From Home
+      </span>
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight">Residential Life at BAS</h1>
+      <p class="mt-4 text-base md:text-lg max-w-3xl mx-auto text-white/90">
+        Providing students with a structured academic environment, supervised routines, nutritious dining, and round-the-clock safety.
+      </p>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {residentialFeatures.map((f) => (
+          <div class="p-8 bg-white/5 border border-white/10 rounded-2xl flex flex-col justify-between hover:bg-white/10 transition-all" data-fade>
+            <div>
+              <div class="text-4xl mb-4">{f.icon}</div>
+              <h3 class="text-2xl font-bold mb-3 text-white">{f.title}</h3>
+              <p class="text-white/85 leading-relaxed text-sm md:text-base">{f.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Routine Table -->
+  <section class="py-16 bg-primary/95 text-white border-t border-white/10">
+    <div class="container max-w-4xl">
+      <div class="text-center mb-12" data-fade>
+        <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">Structured Lifestyle</span>
+        <h2 class="text-3xl font-bold mt-3">A Typical Day at BAS Hostel</h2>
+        <p class="mt-2 text-white/80">Balancing study, recreation, discipline, and healthy living.</p>
+      </div>
+
+      <div class="bg-white/5 border border-white/10 rounded-2xl overflow-hidden shadow-xl" data-fade>
+        <div class="divide-y divide-white/10">
+          {dailySchedule.map((s) => (
+            <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/5 transition-colors">
+              <div class="font-bold text-white tracking-wide text-sm md:text-base">{s.time}</div>
+              <div class="text-white/85 text-sm md:text-base">{s.activity}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-primary border-t border-white/10 text-white text-center">
+    <div class="container max-w-3xl" data-fade>
+      <h2 class="text-3xl font-bold mb-4">Explore Boarding Options for 2026–27</h2>
+      <p class="text-white/80 mb-8">
+        Learn more about residential admissions, room configurations, dining provisions, and pastoral care.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/admissions" class="btn btn-white">Enquire for Residential</a>
+        <a href="/contact" class="btn btn-white bg-transparent border-white text-white hover:bg-white hover:text-primary">Contact Wardens & Admissions</a>
+      </div>
+    </div>
+  </section>
+</Base>

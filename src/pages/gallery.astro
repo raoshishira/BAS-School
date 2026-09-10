@@ -1,0 +1,74 @@
+---
+import Base from "@/layouts/Base.astro";
+
+const galleryItems = [
+  { src: "/images/photos/campus/campus-aerial.webp", title: "Campus Aerial View", category: "Campus" },
+  { src: "/images/photos/campus/campus-building.webp", title: "Academic Complex", category: "Campus" },
+  { src: "/images/photos/gallery/annual-1.webp", title: "Annual Day Celebrations", category: "Events" },
+  { src: "/images/photos/gallery/annual-2.webp", title: "Cultural Performance", category: "Events" },
+  { src: "/images/photos/gallery/annual-3.webp", title: "Student Stage Presentation", category: "Events" },
+  { src: "/images/photos/gallery/annual-4.webp", title: "Annual Day Dance", category: "Events" },
+  { src: "/images/photos/gallery/annual-5.webp", title: "Prize Distribution", category: "Events" },
+  { src: "/images/photos/gallery/campuslife-1.webp", title: "Sports Day Activities", category: "Sports" },
+  { src: "/images/photos/gallery/campuslife-2.webp", title: "Outdoor Games", category: "Sports" },
+  { src: "/images/photos/activities/activity-1.webp", title: "Student Learning Session", category: "Academics" },
+  { src: "/images/photos/activities/activity-3.webp", title: "Classroom Activity", category: "Academics" },
+  { src: "/images/photos/activities/activity-7.webp", title: "Campus Collaboration", category: "Campus Life" }
+];
+---
+
+<Base
+  title="Gallery"
+  meta_title="Gallery & Life @ BAS | BAS International School Muddebihal"
+  description="Take a visual tour through campus events, annual days, cultural celebrations, classroom learning, and sports at BAS International School."
+  image="/images/photos/campus/campus-aerial.webp"
+>
+  <!-- Hero Section -->
+  <section class="py-16 bg-primary text-white border-b border-white/10">
+    <div class="container text-center" data-fade>
+      <span class="text-xs uppercase tracking-widest bg-white/15 px-4 py-1.5 rounded-full inline-block mb-4 font-semibold">
+        Life @ BAS International School
+      </span>
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight">Photo & Video Gallery</h1>
+      <p class="mt-4 text-base md:text-lg max-w-3xl mx-auto text-white/90">
+        Capturing cherished memories of academic discovery, stage performances, sports achievements, and vibrant campus life.
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {galleryItems.map((item) => (
+          <div class="group relative rounded-2xl overflow-hidden border border-white/15 shadow-lg aspect-[4/3] bg-white/5" data-fade>
+            <img
+              src={item.src}
+              alt={item.title}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="text-xs uppercase tracking-wider text-white/80 font-semibold">{item.category}</span>
+              <h3 class="text-lg font-bold text-white mt-1">{item.title}</h3>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-primary border-t border-white/10 text-white text-center">
+    <div class="container max-w-3xl" data-fade>
+      <h2 class="text-3xl font-bold mb-4">Want to See the Campus in Person?</h2>
+      <p class="text-white/80 mb-8">
+        We welcome parents and students for guided tours across our classrooms, grounds, and hostel facilities.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/admissions" class="btn btn-white">Book a Campus Visit</a>
+        <a href="/contact" class="btn btn-white bg-transparent border-white text-white hover:bg-white hover:text-primary">Contact Admissions</a>
+      </div>
+    </div>
+  </section>
+</Base>

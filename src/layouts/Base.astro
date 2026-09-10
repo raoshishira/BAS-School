@@ -92,6 +92,10 @@ const { title, meta_title, description, image, noindex, canonical } =
     <!-- canonical url -->
     {canonical && <link rel="canonical" href={canonical} item-prop="url" />}
 
+    <!-- AI Agent discovery & Markdown twins -->
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Agent Content" />
+    <link rel="help" href="/llms.txt" title="AI Site Map" />
+
     <!-- noindex robots -->
     {noindex && <meta name="robots" content="noindex,nofollow" />}
 
@@ -105,6 +109,9 @@ const { title, meta_title, description, image, noindex, canonical } =
 
     <!-- author from config.json -->
     <meta name="author" content={config.metadata.meta_author} />
+    <meta name="creator" content="ThinkUnlimited.in" />
+    <meta name="publisher" content="ThinkUnlimited.in" />
+    <meta name="developer" content="ThinkUnlimited (https://thinkunlimited.in)" />
 
     <!-- og-title -->
     <meta
