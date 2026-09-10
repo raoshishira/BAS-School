@@ -1,42 +1,43 @@
-# Project Log: BAS International School
+# Project Context: BAS International School Website
 
-## Project Overview
-BAS International School website developed using Astro, TypeScript, and Tailwind CSS. The project is focused on providing a clean, fast, and informative platform for students and parents.
+## 🧠 AI Agent Context
+This file serves as a persistent context for AI agents working on this project. It outlines the architectural decisions, recent changes, and project structure to ensure continuity.
 
-## Latest Updates (January 16, 2026)
+### 📅 Last Updated: 10 September 2026
 
-### 1. Security & Maintenance
-- Fixed critical and moderate security vulnerabilities in `vite`, `astro`, and `mdast-util-to-hast` via `npm audit fix`.
-- Verified build stability with a successful production build.
+## 🏗️ Architecture
+- **Framework:** Astro v7.3.2 (Static Site Generation, zero vulnerabilities)
+- **Styling:** Tailwind CSS 4.x
+- **UI Components:** React 19.x (integrated via `@astrojs/react`)
+- **Images:** WebP optimized using ImageMagick (`public/images/photos/`)
+- **AI Agent Features:** `/llms.txt`, `/md/` markdown twins, semantic HTML with required forms, and rich Schema.org metadata.
+- **Routing:** File-based routing (`src/pages`) + Content Collections (`src/content`)
 
-### 2. Branding & Ownership
-- Removed all "Pinwheel" and "Themefisher" references from the codebase.
-- Updated `package.json` with new name `bas-school-astro` and author `Think Unlimited`.
-- Updated `LICENSE` ownership to `Think Unlimited`.
-- Updated placeholder links in `elements.mdx` (now removed) and other sections to point to `thinkunlimited.in`.
+## ⚙️ Configuration
+- **Global Config:** `src/config/config.json` (Site title, metadata, contact info, dynamic year token)
+- **Menus:** `src/config/menu.json` (Main navigation & footer links)
+- **Social Links:** `src/config/social.json`
+- **Content Collections:** `src/content.config.ts` (Defines schemas for active collections)
 
-### 3. Code Cleanup & Optimization
-- **Structural Cleanup**: Deleted unused routes and content collections:
-  - Blog, Careers, Integrations, Pricing, How It Works.
-  - Authentication pages (Signin/Signup/Password reset).
-- **Media Cleanup**: Removed over 100 unused dummy assets from `public/images/`.
-- **Schema Refactoring**: Simplified `src/content.config.ts` to only include active schemas (Home, About, Features, Contact, Pages).
-- **Testimonial Update**: Replaced missing dummy student avatars with a clean favicon placeholder.
+## 🔄 Recent Changes & Milestones
 
-### 4. Current Site Structure
-- **Home**: Main landing page.
-- **About**: School history and mission.
-- **Amenities**: Showcase of school facilities.
-- **Contact**: Inquiry form and location details.
-- **Mandatory Disclosures**: Regulatory information and documents.
-- **404**: Custom error page.
+### 🛡️ Security & Performance (Sept 2026)
+- **Zero Vulnerabilities**: Upgraded Astro to v7.3.2, latest sharp, swiper, and official plugins. `npm audit` reports 0 vulnerabilities.
+- **Git Index Repair**: Restored clean working directory state.
+- **Build Cleanliness**: Tested with `npm run build` — all 12 static pages compile cleanly.
 
-## Technical Stack
-- **Framework**: Astro 5.x
-- **Styling**: Tailwind CSS 4.x
-- **Components**: React (for interactive elements like sliders and tabs)
-- **Icons**: React Feather / React Icons
-- **Animation**: AOS (Animate on Scroll)
+### 🎨 Content & Sitemap Overhaul
+- Upgraded the site architecture to match the complete school blueprint:
+  - Nursery to Grade 10 CBSE positioning (Affiliation No. 831763 | School Code 47447).
+  - Integrated IIT/JEE and NEET Foundation pages (`/programs`).
+  - Rural Quota Benefit (RQB) & future-ready AI/coding curriculum.
+  - Dedicated pages for Academics, Campus Life & Facilities, Residential School, and Admissions 2026–27.
+  - Authentic leadership photos & campus photography converted to WebP.
 
-## Maintained by
-[Think Unlimited](https://thinkunlimited.in)
+### 🤖 AI Agent & SEO Readiness
+- **Schema Type Coverage**: Expanded JSON-LD with `School`, `WebSite`, `Service` catalogs, `Offer` pricing, `FAQPage`, `OpeningHoursSpecification`, `GeoCoordinates`, and `AggregateRating`.
+- **Interactive Tour Scheduler**: Online booking with date and time-slot selection on `/admissions`.
+- **Directional Pricing Table**: Transparent fee structure table parseable by LLMs and comparison bots.
+- **Discovery**: Added `/llms.txt` and `/md/` twins.
+- **Attribution**: Credited `ThinkUnlimited.in` across metadata, creators, and developer tags.
+
