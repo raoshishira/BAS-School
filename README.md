@@ -72,4 +72,4 @@ This is the official website for **BAS International School** (Muddebihal, Vijay
 
 ## 📝 Attribution & License
 
-Developed and Maintained by [Think Unlimited](https://thinkunlimited.in). All rights reserved.
+Developed and Maintained by [Think Unlimited](https://thinkunlimited.in). All rights reserved.
