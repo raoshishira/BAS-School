@@ -13,19 +13,17 @@ const {
 <section class="bg-primary px-5 pt-20 pb-10 xl:pt-[120px] xl:pb-[40px]">
   <div class="container">
     <div
-      class="row justify-center rounded-b-[80px] rounded-t-[20px] bg-white bg-gradient-to-br from-white/90 to-white px-[30px] pb-[75px] pt-16 text-primary"
+      class="rounded-b-[80px] rounded-t-[20px] bg-white bg-gradient-to-br from-white/90 to-white px-8 pb-16 pt-16 text-primary shadow-xl overflow-hidden"
     >
-      <div class="lg:col-11">
-        <div class="row">
-          <div class="lg:col-7">
-            <h2 class="h1" data-fade>{title}</h2>
-            <div data-fade>
-                <a class="btn btn-white mt-8" href={link}>{label}</a>
-            </div>
+      <div class="flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-16">
+        <div class="lg:w-7/12 text-center lg:text-left">
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight break-words hyphens-auto" data-fade>{title}</h2>
+          <div data-fade>
+              <a class="btn bg-primary text-white hover:opacity-90 shadow-md mt-8 inline-block border-none" href={link}>{label}</a>
           </div>
-          <div class="mt-8 lg:col-5 lg:mt-0" data-fade>
-            <p class="text-justify">{description}</p>
-          </div>
+        </div>
+        <div class="lg:w-5/12 text-center lg:text-left" data-fade>
+          <p class="text-lg leading-relaxed">{description}</p>
         </div>
       </div>
     </div>
