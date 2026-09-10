@@ -4,63 +4,53 @@ import Base from "@/layouts/Base.astro";
 const facilities = [
   {
     title: "Smart Digital Classrooms",
-    icon: "🖥️",
     desc: "Interactive technology-supported classrooms designed to make learning visual, engaging, and experiential."
   },
   {
     title: "Science Laboratories",
-    icon: "🔬",
     desc: "Practical learning environments where students connect scientific concepts with observation, experimentation, and discovery."
   },
   {
     title: "Computer & Coding Lab",
-    icon: "💻",
     desc: "A dedicated modern computing environment for digital literacy, programming, technology projects, and innovation."
   },
   {
     title: "Well-Stocked Library",
-    icon: "📚",
     desc: "A rich collection of books, reference materials, journals, and quiet reading spaces to foster independent curiosity."
   },
   {
     title: "Sports & Athletics",
-    icon: "🏃",
     desc: "Expansive outdoor and indoor sports facilities promoting physical fitness, teamwork, sportsmanship, and discipline."
   },
   {
     title: "Karate & Martial Arts",
-    icon: "🥋",
     desc: "Structured martial arts training instilling self-discipline, agility, focus, and self-defence skills."
   },
   {
     title: "Skating Rink",
-    icon: "🛼",
     desc: "Exciting sporting activities that hone balance, physical coordination, balance, and confidence."
   },
   {
     title: "Swimming Facility",
-    icon: "🏊",
     desc: "Supervised swimming activities promoting water safety, stamina, fitness, and overall cardiovascular health."
   },
   {
     title: "Yoga & Mindfulness",
-    icon: "🧘",
     desc: "Guided sessions that develop flexibility, breath awareness, inner calm, focus, and holistic well-being."
   },
   {
     title: "Arts & Cultural Activities",
-    icon: "🎨",
     desc: "Music, dance, drama, and visual arts that provide platforms for self-expression and cultural appreciation."
   }
 ];
 
 const campusImages = [
-  "/images/photos/campus/campus-aerial.webp",
-  "/images/photos/campus/campus-building.webp",
-  "/images/photos/campus/campus-view2.webp",
-  "/images/photos/campus/campus-view3.webp",
-  "/images/photos/activities/activity-1.webp",
-  "/images/photos/activities/activity-12.webp"
+  "/images/photos/campus-moments-1.webp",
+  "/images/photos/campus-moments-2.webp",
+  "/images/photos/campus-moments-3.webp",
+  "/images/photos/campus-moments-4.webp",
+  "/images/photos/campus-moments-5.webp",
+  "/images/photos/campus-moments-6.webp"
 ];
 ---
 
@@ -90,7 +80,6 @@ const campusImages = [
         {facilities.map((f) => (
           <div class="p-8 bg-white/5 border border-white/10 rounded-2xl flex flex-col justify-between hover:bg-white/10 hover:border-white/25 transition-all" data-fade>
             <div>
-              <div class="text-4xl mb-4">{f.icon}</div>
               <h3 class="text-2xl font-bold mb-3 text-white">{f.title}</h3>
               <p class="text-white/85 leading-relaxed text-sm md:text-base">{f.desc}</p>
             </div>

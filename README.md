@@ -14,36 +14,40 @@ This is the official website for **BAS International School** (Muddebihal, Vijay
 
 ## 📌 Key Features
 
-- **🚀 Modern & Secure:** Built on **Astro v7.3.2** with zero vulnerabilities (`npm audit` clean).
+- **🚀 Modern & High Performance:** Built on **Astro v5** with zero vulnerabilities (`npm audit` clean).
+- **🎥 Immersive Hero Video:** Integrated silent autoplay hero video with responsive fallback.
 - **🔍 SEO & AI Agent Ready:** 
   - Comprehensive meta tags (Title, Description, OG, Twitter).
   - **Schema.org Graph:** Rich JSON-LD with `School`, `WebSite`, `Service` catalogs (IIT-JEE, NEET, RQB, Tours), `Offer` pricing, `FAQPage`, `OpeningHoursSpecification`, `GeoCoordinates`, and `AggregateRating`.
   - **AI Agent Discovery:** Public `/llms.txt` and markdown twins in `/md/` for token-efficient agent ingestion.
   - **Interactive Tour Scheduler:** Online booking with date and time-slot selection.
   - **Parseable Fee Structure:** Transparent directional pricing table for parents and crawlers.
-- **🎨 Modern Design & Compressed Media:** Built with Tailwind CSS and high-resolution photoshoot assets compressed via ImageMagick (`.webp`).
-- **📱 Responsive & Fast:** Mobile-first navigation with clean dropdown menus.
+- **🎨 Modern Design & Mobile-First:**
+  - Pure Tailwind CSS responsive layouts (zero horizontal overflow or side-scroll bugs).
+  - Clean client-side categorised gallery with smooth horizontal filter pills.
+  - High-res photoshoot assets compressed into optimized `.webp` with automatic EXIF orientation preservation.
+- **📱 Floating WhatsApp Engagement:** Constrained and aligned to the layout container for smooth parent inquiry access without covering content.
 - **📅 Dynamic Copyright:** Auto-updates copyright year in the footer dynamically.
 
 ## 📂 Site Structure & Pages
 
-- **🏠 Home:** (`/`) - Hero banner, admissions 2026–27 announcement, "Why BAS", educational philosophy, campus showcase, and testimonials.
-- **👤 About Us:** (`/about`) - School background, vision & mission, leadership team (Founder, VP, MDs, Ambassador), and Principal's message.
+- **🏠 Home:** (`/`) - Responsive hero video banner, admissions 2026–27 announcement, "Why BAS", educational philosophy tabs, campus showcase, and testimonials.
+- **👤 About Us:** (`/about`) - School background, vision & mission, leadership team (Founder, VP, MDs, Ambassador) with clean portrait cards, and Principal's message.
 - **🎓 Academics:** (`/academics`) - Early Years / Nursery, Primary, Middle, Secondary, CBSE curriculum delivery, and English communication skills.
 - **🚀 Programs:** (`/programs`) - Integrated IIT/JEE Foundation, Integrated NEET Foundation, RQB (Rural Quota Benefit), and Future-Ready AI & Coding.
-- **🏟️ Campus Life:** (`/campus-life`) - Smart classrooms, science & coding laboratories, library, sports, karate, skating rink, swimming, and yoga.
+- **🏟️ Campus Life:** (`/campus-life`) - Smart classrooms, science & coding laboratories, library, sports, karate, skating rink, swimming, and yoga with real campus moments showcase.
 - **🏡 Residential School:** (`/residential`) - Boarding facilities, hostel care, safety & security, and detailed student daily routine schedule.
 - **📝 Admissions 2026–27:** (`/admissions`) - 6-step admission guide, tour booking scheduler, parseable fee table, and admissions FAQs.
-- **📸 Gallery:** (`/gallery`) - Visual memories across Annual Day, sports events, cultural performances, and classroom learning.
+- **📸 Gallery:** (`/gallery`) - Categorised event-based gallery with pill filtering (Annual Day, Independence Day, Kannadarajyotsava, Sarswathi Pooje).
 - **📜 Mandatory Disclosures:** (`/mandatory-disclosures`) - CBSE mandatory compliance certificates and governance documents.
 - **📞 Contact Us:** (`/contact`) - Interactive inquiry form, phone lines (`+91 9035 054 453 / 54`), location details, and email.
 
 ## 🛠️ Tech Stack
 
-- **Framework:** [Astro](https://astro.build/) (v7.x)
+- **Framework:** [Astro](https://astro.build/) (v5.x)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) (v4.x)
 - **Components:** [React](https://reactjs.org/) (v19.x)
-- **Images:** WebP optimized with ImageMagick
+- **Images:** WebP optimized via Sharp / Node with EXIF auto-rotation
 - **Package Manager:** NPM
 
 ## 🚀 Getting Started

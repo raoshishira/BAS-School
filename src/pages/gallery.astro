@@ -74,14 +74,14 @@ for (const [cat, items] of Object.entries(groupedGallery)) {
     <div class="container">
       
       <!-- Filter Pills -->
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-12" data-fade>
+      <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 pt-1 mb-10 sm:flex-wrap sm:justify-center px-2" data-fade>
         {categories.map((cat, i) => (
           <button 
-            class={`gallery-filter-btn px-4 py-2 rounded-full font-semibold text-sm transition-all flex items-center gap-2 ${i === 0 ? 'bg-[#1e293b] text-white shadow-lg' : 'bg-white text-primary hover:bg-gray-100'}`}
+            class={`gallery-filter-btn shrink-0 whitespace-nowrap px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-sm ${i === 0 ? 'bg-[#1e293b] text-white shadow-md' : 'bg-white text-primary hover:bg-gray-100'}`}
             data-category={cat}
           >
-            {cat}
-            <span class={`text-xs px-2 py-0.5 rounded-full ${i === 0 ? 'bg-white/20 text-white' : 'bg-gray-200 text-gray-700'}`}>
+            <span>{cat}</span>
+            <span class={`count-badge text-xs px-2 py-0.5 rounded-full ${i === 0 ? 'bg-white/20 text-white' : 'bg-gray-200 text-gray-700'}`}>
               {counts[cat]}
             </span>
           </button>
@@ -95,7 +95,7 @@ for (const [cat, items] of Object.entries(groupedGallery)) {
             <img
               src={item.src}
               alt={item.title}
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex flex-col justify-end p-6">
@@ -119,17 +119,21 @@ for (const [cat, items] of Object.entries(groupedGallery)) {
           btns.forEach(b => {
             b.classList.remove('bg-[#1e293b]', 'text-white', 'shadow-lg');
             b.classList.add('bg-white', 'text-primary', 'hover:bg-gray-100');
-            const badge = b.querySelector('span');
-            badge.classList.remove('bg-white/20', 'text-white');
-            badge.classList.add('bg-gray-200', 'text-gray-700');
+            const badge = b.querySelector('.count-badge');
+            if (badge) {
+              badge.classList.remove('bg-white/20', 'text-white');
+              badge.classList.add('bg-gray-200', 'text-gray-700');
+            }
           });
 
           // Set active style
           btn.classList.remove('bg-white', 'text-primary', 'hover:bg-gray-100');
-          btn.classList.add('bg-[#1e293b]', 'text-white', 'shadow-lg');
-          const activeBadge = btn.querySelector('span');
-          activeBadge.classList.remove('bg-gray-200', 'text-gray-700');
-          activeBadge.classList.add('bg-white/20', 'text-white');
+          btn.classList.add('bg-[#1e293b]', 'text-white', 'shadow-md');
+          const activeBadge = btn.querySelector('.count-badge');
+          if (activeBadge) {
+            activeBadge.classList.remove('bg-gray-200', 'text-gray-700');
+            activeBadge.classList.add('bg-white/20', 'text-white');
+          }
 
           // Filter items
           const filter = btn.getAttribute('data-category');
