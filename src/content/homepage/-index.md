@@ -46,18 +46,18 @@ service:
     tab_list:
       - title: "LEARN & EXPLORE"
         icon: "BookOpen"
-        image: "/images/photos/activities/activity-1.webp"
+        image: "/images/photos/activities/activity-7.webp"
       - title: "INNOVATE WITH AI"
         icon: "Cpu"
-        image: "/images/photos/activities/activity-3.webp"
+        image: "/images/photos/activities/activity-12.webp"
       - title: "LEAD WITH VALUES"
         icon: "Shield"
-        image: "/images/photos/campus/campus-building.webp"
+        image: "/images/photos/activities/activity-1.webp"
         
   our_service:
     - title: "Admissions Open 2026–27"
       description: "Give your child a strong academic foundation with future-ready learning, integrated IIT/NEET foundation, technology-enabled education, coding, and holistic development."
-      image: "/images/photos/activities/activity-5.webp"
+      image: "/images/photos/activities/activity-8.webp"
       list:
         - "CBSE Affiliated – Affiliation No. 831763 | School Code 47447"
         - "Nursery to Grade 10 with progressive academic curriculum"

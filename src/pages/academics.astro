@@ -99,8 +99,8 @@ const pillars = [
   <section class="py-16 bg-primary text-white">
     <div class="container space-y-20">
       {levels.map((lvl, index) => (
-        <div id={lvl.id} class={`row items-center gap-10 ${index % 2 !== 0 ? "lg:flex-row-reverse" : ""}`} data-fade>
-          <div class="lg:col-6">
+        <div id={lvl.id} class="grid grid-cols-1 lg:grid-cols-2 items-center gap-12" data-fade>
+          <div class={index % 2 !== 0 ? "lg:order-2" : ""}>
             <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">{lvl.badge}</span>
             <h2 class="text-2xl md:text-4xl font-bold mt-3 mb-4">{lvl.title}</h2>
             <p class="text-white/90 leading-relaxed mb-6 text-base md:text-lg">{lvl.desc}</p>
@@ -113,7 +113,7 @@ const pillars = [
               ))}
             </ul>
           </div>
-          <div class="lg:col-6">
+          <div class={index % 2 !== 0 ? "lg:order-1" : ""}>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-white/15 aspect-[4/3]">
               <img
                 src={lvl.image}

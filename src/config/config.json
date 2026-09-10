@@ -6,12 +6,12 @@
     "trailing_slash": false,
     "favicon": "/images/hero_image.png",
     "logo": "/images/FooterLogo.png",
-    "logo_width": "162.6",
-    "logo_height": "38.3",
+    "logo_width": "220",
+    "logo_height": "51.8",
     "logo_text": "BAS International School",
     "footer_logo": "/images/FooterLogo.png",
-    "footer_logo_width": "162.6",
-    "footer_logo_height": "38.3"
+    "footer_logo_width": "220",
+    "footer_logo_height": "51.8"
   },
 
   "settings": {

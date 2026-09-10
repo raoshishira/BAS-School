@@ -13,7 +13,8 @@
         { "name": "Vision & Mission", "url": "/about#vision-mission" },
         { "name": "Leadership & Founder", "url": "/about#leadership" },
         { "name": "Principal's Message", "url": "/about#principal" },
-        { "name": "Why BAS", "url": "/about#why-bas" }
+        { "name": "Why BAS", "url": "/about#why-bas" },
+        { "name": "Mandatory Disclosures", "url": "/mandatory-disclosures" }
       ]
     },
     {
@@ -43,7 +44,12 @@
     },
     {
       "name": "Campus Life",
-      "url": "/campus-life"
+      "url": "/campus-life",
+      "hasChildren": true,
+      "children": [
+        { "name": "Campus Life & Sports", "url": "/campus-life" },
+        { "name": "Photo Gallery", "url": "/gallery" }
+      ]
     },
     {
       "name": "Residential",
@@ -52,14 +58,6 @@
     {
       "name": "Admissions",
       "url": "/admissions"
-    },
-    {
-      "name": "Gallery",
-      "url": "/gallery"
-    },
-    {
-      "name": "Mandatory Disclosures",
-      "url": "/mandatory-disclosures"
     },
     {
       "name": "Contact",

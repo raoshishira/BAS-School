@@ -17,7 +17,9 @@ const HomepageTab = ({ homepage_tab }) => {
                 tab === index ? "active" : undefined
               }`}
             >
-              <img className="w-full object-contain" src={item.image} />
+              <div className="relative rounded-2xl shadow-2xl overflow-hidden aspect-[4/3] bg-black/5">
+                <img className="w-full h-full object-cover" src={item.image} alt={item.title} />
+              </div>
             </div>
           ))}
         </div>

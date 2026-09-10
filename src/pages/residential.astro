@@ -4,32 +4,32 @@ import Base from "@/layouts/Base.astro";
 const residentialFeatures = [
   {
     title: "Structured Study Hours",
-    icon: "📖",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`,
     desc: "Dedicated morning and evening study periods supervised by resident subject teachers to clarify doubts and reinforce daily lessons."
   },
   {
     title: "Academic Mentorship",
-    icon: "👨‍🏫",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
     desc: "Personalized guidance and continuous feedback to help students overcome academic hurdles and excel in CBSE and foundation exams."
   },
   {
     title: "Safe & Disciplined Routine",
-    icon: "⏰",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
     desc: "A well-balanced timetable covering academics, sports, recreation, wholesome meals, and restorative sleep habits."
   },
   {
     title: "Recreation & Physical Fitness",
-    icon: "⚽",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>`,
     desc: "Regular sports sessions including karate, skating, athletics, indoor games, and yoga to keep students energetic and healthy."
   },
   {
     title: "Student Care & Well-being",
-    icon: "🛡️",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
     desc: "Caring resident wardens, clean hygienic dormitories, medical support, and a supportive family atmosphere."
   },
   {
     title: "24/7 Campus Safety & Security",
-    icon: "🔒",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`,
     desc: "Round-the-clock security personnel, CCTV monitored campus boundaries, and strict visitor verification protocols."
   }
 ];
@@ -73,7 +73,7 @@ const dailySchedule = [
         {residentialFeatures.map((f) => (
           <div class="p-8 bg-white/5 border border-white/10 rounded-2xl flex flex-col justify-between hover:bg-white/10 transition-all" data-fade>
             <div>
-              <div class="text-4xl mb-4">{f.icon}</div>
+              <div class="text-white mb-4" set:html={f.icon} />
               <h3 class="text-2xl font-bold mb-3 text-white">{f.title}</h3>
               <p class="text-white/85 leading-relaxed text-sm md:text-base">{f.desc}</p>
             </div>

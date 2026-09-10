@@ -1,20 +1,53 @@
 ---
 import Base from "@/layouts/Base.astro";
 
-const galleryItems = [
-  { src: "/images/photos/campus/campus-aerial.webp", title: "Campus Aerial View", category: "Campus" },
-  { src: "/images/photos/campus/campus-building.webp", title: "Academic Complex", category: "Campus" },
-  { src: "/images/photos/gallery/annual-1.webp", title: "Annual Day Celebrations", category: "Events" },
-  { src: "/images/photos/gallery/annual-2.webp", title: "Cultural Performance", category: "Events" },
-  { src: "/images/photos/gallery/annual-3.webp", title: "Student Stage Presentation", category: "Events" },
-  { src: "/images/photos/gallery/annual-4.webp", title: "Annual Day Dance", category: "Events" },
-  { src: "/images/photos/gallery/annual-5.webp", title: "Prize Distribution", category: "Events" },
-  { src: "/images/photos/gallery/campuslife-1.webp", title: "Sports Day Activities", category: "Sports" },
-  { src: "/images/photos/gallery/campuslife-2.webp", title: "Outdoor Games", category: "Sports" },
-  { src: "/images/photos/activities/activity-1.webp", title: "Student Learning Session", category: "Academics" },
-  { src: "/images/photos/activities/activity-3.webp", title: "Classroom Activity", category: "Academics" },
-  { src: "/images/photos/activities/activity-7.webp", title: "Campus Collaboration", category: "Campus Life" }
-];
+import fs from "fs";
+import path from "path";
+
+function getGalleryImages(baseDir, basePath) {
+  let results = [];
+  try {
+    const items = fs.readdirSync(baseDir, { withFileTypes: true });
+    for (const item of items) {
+      if (item.isDirectory()) {
+        const subDirPath = path.join(baseDir, item.name);
+        const subItems = fs.readdirSync(subDirPath, { withFileTypes: true });
+        for (const subItem of subItems) {
+          if (!subItem.isDirectory()) {
+            const ext = subItem.name.toLowerCase();
+            if (ext.endsWith('.webp') || ext.endsWith('.jpg') || ext.endsWith('.jpeg') || ext.endsWith('.png')) {
+              results.push({
+                src: `${basePath}/${item.name}/${subItem.name}`,
+                title: item.name,
+                category: "Events"
+              });
+            }
+          }
+        }
+      }
+    }
+  } catch (e) {
+    console.error(e);
+  }
+  return results;
+}
+
+const galleryItems = getGalleryImages(
+  path.join(process.cwd(), "public", "images", "photos", "gallery"),
+  "/images/photos/gallery"
+);
+// Group by event (currently stored in title)
+const groupedGallery = galleryItems.reduce((acc, item) => {
+  if (!acc[item.title]) acc[item.title] = [];
+  acc[item.title].push(item);
+  return acc;
+}, {});
+// Calculate counts
+const categories = ["All", ...Object.keys(groupedGallery)];
+const counts = { "All": galleryItems.length };
+for (const [cat, items] of Object.entries(groupedGallery)) {
+  counts[cat] = items.length;
+}
 ---
 
 <Base
@@ -36,27 +69,87 @@ const galleryItems = [
     </div>
   </section>
 
-  <!-- Gallery Grid -->
+  <!-- Filter & Gallery Grid -->
   <section class="py-16 bg-primary text-white">
     <div class="container">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-12" data-fade>
+        {categories.map((cat, i) => (
+          <button 
+            class={`gallery-filter-btn px-4 py-2 rounded-full font-semibold text-sm transition-all flex items-center gap-2 ${i === 0 ? 'bg-[#1e293b] text-white shadow-lg' : 'bg-white text-primary hover:bg-gray-100'}`}
+            data-category={cat}
+          >
+            {cat}
+            <span class={`text-xs px-2 py-0.5 rounded-full ${i === 0 ? 'bg-white/20 text-white' : 'bg-gray-200 text-gray-700'}`}>
+              {counts[cat]}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Single Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
         {galleryItems.map((item) => (
-          <div class="group relative rounded-2xl overflow-hidden border border-white/15 shadow-lg aspect-[4/3] bg-white/5" data-fade>
+          <div class="gallery-item group relative rounded-2xl overflow-hidden border border-white/15 shadow-lg aspect-[4/3] bg-white/5" data-category={item.title} data-fade>
             <img
               src={item.src}
               alt={item.title}
               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-              <span class="text-xs uppercase tracking-wider text-white/80 font-semibold">{item.category}</span>
-              <h3 class="text-lg font-bold text-white mt-1">{item.title}</h3>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex flex-col justify-end p-6">
+              <h3 class="text-lg font-bold text-white mt-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">{item.title}</h3>
             </div>
           </div>
         ))}
       </div>
+
     </div>
   </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btns = document.querySelectorAll('.gallery-filter-btn');
+      const items = document.querySelectorAll('.gallery-item');
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Reset styles
+          btns.forEach(b => {
+            b.classList.remove('bg-[#1e293b]', 'text-white', 'shadow-lg');
+            b.classList.add('bg-white', 'text-primary', 'hover:bg-gray-100');
+            const badge = b.querySelector('span');
+            badge.classList.remove('bg-white/20', 'text-white');
+            badge.classList.add('bg-gray-200', 'text-gray-700');
+          });
+
+          // Set active style
+          btn.classList.remove('bg-white', 'text-primary', 'hover:bg-gray-100');
+          btn.classList.add('bg-[#1e293b]', 'text-white', 'shadow-lg');
+          const activeBadge = btn.querySelector('span');
+          activeBadge.classList.remove('bg-gray-200', 'text-gray-700');
+          activeBadge.classList.add('bg-white/20', 'text-white');
+
+          // Filter items
+          const filter = btn.getAttribute('data-category');
+          items.forEach(item => {
+            if (filter === 'All' || item.getAttribute('data-category') === filter) {
+              item.style.display = 'block';
+              // Trigger slight animation
+              item.style.opacity = '0';
+              setTimeout(() => {
+                item.style.transition = 'opacity 0.4s ease';
+                item.style.opacity = '1';
+              }, 50);
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
 
   <!-- CTA -->
   <section class="py-16 bg-primary border-t border-white/10 text-white text-center">

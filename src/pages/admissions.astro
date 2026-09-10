@@ -82,9 +82,9 @@ const faqSchema = {
   <!-- Form & Why Choose BAS -->
   <section class="py-16 bg-primary/95 text-white border-y border-white/10">
     <div class="container">
-      <div class="row items-start gap-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 items-start gap-12">
         <!-- Highlights Column -->
-        <div class="lg:col-6" data-fade>
+        <div data-fade>
           <span class="text-xs uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full font-semibold">Why Choose BAS</span>
           <h2 class="text-3xl font-bold mt-3 mb-6">Invest in a Foundation That Lasts a Lifetime</h2>
           <div class="space-y-4 text-white/90 leading-relaxed text-sm md:text-base">
@@ -108,7 +108,7 @@ const faqSchema = {
         </div>
 
         <!-- Enquiry Form Column -->
-        <div class="lg:col-6" data-fade>
+        <div data-fade>
           <div class="bg-white/5 border border-white/15 rounded-3xl p-8 shadow-2xl">
             <h3 class="text-2xl font-bold mb-2 text-white">Admissions Enquiry 2026–27</h3>
             <p class="text-sm text-white/80 mb-6">Fill out the quick form below and our admissions counsellor will call you back.</p>
@@ -116,6 +116,7 @@ const faqSchema = {
             <form action={contact_form_action} method="POST" class="space-y-4">
               <input type="hidden" name="access_key" value="c0f8f35a-3868-42fe-9bbb-8ea639d7f6ec" />
               <input type="hidden" name="subject" value="New Admission Enquiry 2026-27" />
+              <input type="hidden" name="captcha" value="false" />
 
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Parent Name*</label>
@@ -125,7 +126,7 @@ const faqSchema = {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Mobile Number*</label>
-                  <input type="tel" name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white" />
+                  <input type="tel" name="phone" required pattern="[0-9]{10}" maxlength="10" minlength="10" inputmode="numeric" placeholder="10-digit mobile" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold uppercase tracking-wider mb-1 text-white/90">Student Name*</label>
