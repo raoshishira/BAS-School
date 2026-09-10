@@ -3,21 +3,21 @@ import TestimonialSlider from "@/layouts/function-components/TestimonialSlider";
 const { testimonial } = Astro.props;
 ---
 
-<section class="reviews bg-primary text-primary !mt-0">
+<section class="reviews bg-primary text-white !mt-0 py-16 overflow-hidden">
   <div class="container">
     <!-- Title & Description -->
-    <div class="row flex flex-col items-center justify-between gap-6 text-center lg:text-left lg:flex-row">
-      <div class="lg:col-10" data-fade>
+    <div class="flex flex-col items-center justify-between gap-6 text-center lg:text-left lg:flex-row mb-12">
+      <div class="lg:w-1/2" data-fade>
         <h2 class="text-3xl lg:text-4xl font-semibold">{testimonial.title}</h2>
       </div>
-      <div class="lg:col-10" data-fade>
-        <p class="mt-2 text-lg">{testimonial.description}</p>
+      <div class="lg:w-1/2" data-fade>
+        <p class="mt-2 text-lg text-white/80">{testimonial.description}</p>
       </div>
     </div>
 
     <!-- Slider -->
-    <div class="row mt-0" data-fade>
-      <div class="col-12">
+    <div class="mt-0" data-fade>
+      <div class="w-full">
         <div class="space-y-8">
           <TestimonialSlider
             list={testimonial.testimonial_list}

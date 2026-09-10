@@ -9,6 +9,7 @@ const homepageCollection = defineCollection({
       title: z.string(),
       content: z.string().optional(),
       image: z.string(),
+      video: z.string().optional(),
       button: z
         .object({
           label: z.string(),

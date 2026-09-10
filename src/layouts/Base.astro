@@ -7,7 +7,6 @@ import Header from "@/partials/Header.astro";
 import "@/styles/main.css";
 import { AstroFont } from "astro-font";
 import { ClientRouter } from "astro:transitions";
-import MouseTracker from "@/components/MouseTracker.astro";
 import WhatsAppButton from "@/components/WhatsAppButton.astro";
 import FadeInScript from "./components/FadeInScript.astro";
 import Schema from "@/layouts/components/Schema.astro";
@@ -176,7 +175,6 @@ const { title, meta_title, description, image, noindex, canonical } =
   <div id="page">
     <Header />
     <main id="main-content">
-      <MouseTracker />
       <slot />
     </main>
     <WhatsAppButton 

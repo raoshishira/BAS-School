@@ -2,7 +2,8 @@
 banner:
   title: "A Future-Ready CBSE Education for Tomorrow's Leaders"
   content: "Nursery to Grade 10 | AI-Enabled Learning | Integrated IIT & NEET Foundation | Coding & Innovation | English Communication | Residential & Day School<br><br><span class='text-sm bg-white/10 px-3 py-1.5 rounded-full inline-block mt-2 font-medium tracking-wide'>Affiliated to CBSE, New Delhi | Affiliation No. 831763 | School Code 47447</span>"
-  image: /images/photos/campus/campus-aerial.webp
+  image: /images/hero.webp
+  video: "https://www.youtube.com/embed/OoipmqGtXn4?autoplay=1&mute=1&loop=1&playlist=OoipmqGtXn4&controls=0&showinfo=0&rel=0"
   button:
     enable: true
     label: Apply for Admission

@@ -12,7 +12,7 @@ const { service } = Astro.props;
 const { homepage_tab, our_service } = service;
 ---
 
-<section class="section services relative bg-primary text-white">
+<section class="section services relative bg-primary text-white overflow-hidden">
   <div class="container">
   <HomepageTab client:load homepage_tab={homepage_tab} />
 
