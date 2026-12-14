@@ -56,7 +56,7 @@ service:
         image: "/images/photos/activities/activity-1.webp"
         
   our_service:
-    - title: "Admissions Open 2026–27"
+    - title: "Admissions Open 2027–28"
       description: "Give your child a strong academic foundation with future-ready learning, integrated IIT/NEET foundation, technology-enabled education, coding, and holistic development."
       image: "/images/photos/activities/activity-8.webp"
       list:
@@ -67,7 +67,7 @@ service:
         - "Safe residential hostel with guided study hours & sports facilities"
       button:
         enable: true
-        label: "Apply Now for 2026–27"
+        label: "Apply Now for 2027–28"
         link: "/admissions"
     - title: "Holistic Campus & Residential Life"
       description: "BAS provides a structured residential learning environment for students who benefit from an academic routine, supervised study hours, and sports like Skating, Karate, Swimming, and Yoga."

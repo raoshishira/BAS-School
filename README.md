@@ -21,7 +21,6 @@ This is the official website for **BAS International School** (Muddebihal, Vijay
   - **Schema.org Graph:** Rich JSON-LD with `School`, `WebSite`, `Service` catalogs (IIT-JEE, NEET, RQB, Tours), `Offer` pricing, `FAQPage`, `OpeningHoursSpecification`, `GeoCoordinates`, and `AggregateRating`.
   - **AI Agent Discovery:** Public `/llms.txt` and markdown twins in `/md/` for token-efficient agent ingestion.
   - **Interactive Tour Scheduler:** Online booking with date and time-slot selection.
-  - **Parseable Fee Structure:** Transparent directional pricing table for parents and crawlers.
 - **🎨 Modern Design & Mobile-First:**
   - Pure Tailwind CSS responsive layouts (zero horizontal overflow or side-scroll bugs).
   - Clean client-side categorised gallery with smooth horizontal filter pills.
@@ -31,13 +30,14 @@ This is the official website for **BAS International School** (Muddebihal, Vijay
 
 ## 📂 Site Structure & Pages
 
-- **🏠 Home:** (`/`) - Responsive hero video banner, admissions 2026–27 announcement, "Why BAS", educational philosophy tabs, campus showcase, and testimonials.
+- **🏠 Home:** (`/`) - Responsive hero video banner, admissions 2027–28 announcement, "Why BAS", educational philosophy tabs, campus showcase, and testimonials.
 - **👤 About Us:** (`/about`) - School background, vision & mission, leadership team (Founder, VP, MDs, Ambassador) with clean portrait cards, and Principal's message.
 - **🎓 Academics:** (`/academics`) - Early Years / Nursery, Primary, Middle, Secondary, CBSE curriculum delivery, and English communication skills.
 - **🚀 Programs:** (`/programs`) - Integrated IIT/JEE Foundation, Integrated NEET Foundation, RQB (Rural Quota Benefit), and Future-Ready AI & Coding.
 - **🏟️ Campus Life:** (`/campus-life`) - Smart classrooms, science & coding laboratories, library, sports, karate, skating rink, swimming, and yoga with real campus moments showcase.
 - **🏡 Residential School:** (`/residential`) - Boarding facilities, hostel care, safety & security, and detailed student daily routine schedule.
-- **📝 Admissions 2026–27:** (`/admissions`) - 6-step admission guide, tour booking scheduler, parseable fee table, and admissions FAQs.
+- **📝 Admissions 2027–28:** (`/admissions`) - 6-step admission guide, tour booking scheduler, and admissions FAQs.
+- **💼 Careers:** (`/careers`) - Recruitment 2027–28 application form for teaching, hostel warden, ICT, PE, and support staff positions.
 - **📸 Gallery:** (`/gallery`) - Categorised event-based gallery with pill filtering (Annual Day, Independence Day, Kannadarajyotsava, Sarswathi Pooje).
 - **📜 Mandatory Disclosures:** (`/mandatory-disclosures`) - CBSE mandatory compliance certificates and governance documents.
 - **📞 Contact Us:** (`/contact`) - Interactive inquiry form, phone lines (`+91 9035 054 453 / 54`), location details, and email.

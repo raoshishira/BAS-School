@@ -1,0 +1,284 @@
+---
+import Base from "@/layouts/Base.astro";
+import config from "@/config/config.json";
+
+const { contact_form_action } = config.params;
+
+const positions = [
+  "Pre-Primary Teacher",
+  "Primary Teacher (PRT)",
+  "TGT Teacher (Grade 6–10)",
+  "Boys Hostel Warden",
+  "Girls Hostel Warden",
+  "Computer / ICT Faculty",
+  "Physical Education Teacher (Male)",
+  "Physical Education Teacher (Female)",
+  "Security Guard",
+];
+
+const subjects = [
+  "Kannada",
+  "English",
+  "Hindi",
+  "Mathematics",
+  "EVS / Science",
+  "Social Science",
+  "Physics",
+  "Chemistry",
+  "Biology",
+  "Computer Science / IT",
+  "Physical Education",
+  "Other",
+  "Not Applicable",
+];
+
+const qualifications = [
+  "SSLC",
+  "PUC",
+  "D.Ed.",
+  "B.A.",
+  "B.Sc.",
+  "B.Ed.",
+  "M.A.",
+  "M.Sc.",
+  "M.P.Ed.",
+  "B.P.Ed.",
+  "Other",
+];
+
+const experiences = [
+  "Fresher",
+  "1–2 Years",
+  "3–5 Years",
+  "5–10 Years",
+  "Above 10 Years",
+];
+---
+
+<Base
+  title="Careers – Recruitment 2027–28"
+  meta_title="Careers & Recruitment 2027–28 | BAS International School Muddebihal"
+  description="Join our team at BAS International School, Muddebihal. Apply online for teaching, hostel warden, ICT faculty, physical education, and support staff positions for 2027–28."
+  image="/images/photos/campus/campus-aerial.webp"
+>
+  <!-- Hero Section -->
+  <section class="py-16 bg-primary text-white border-b border-white/10">
+    <div class="container text-center" data-fade>
+      <span class="text-xs uppercase tracking-widest bg-white/15 px-4 py-1.5 rounded-full inline-block mb-4 font-semibold">
+        Recruitment Application 2027–28
+      </span>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white">Join Our Team – Recruitment 2027–28</h1>
+      <p class="text-lg text-white/85 max-w-2xl mx-auto">
+        Fill out the quick application form below. Our recruitment team will review your details and contact shortlisted candidates.
+      </p>
+    </div>
+  </section>
+
+  <!-- Application Form Section -->
+  <section class="py-16 bg-primary text-white">
+    <div class="container max-w-3xl" data-fade>
+      <div class="bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div id="career-success" class="hidden mb-6 p-6 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 text-white">
+          <h2 class="text-xl font-bold text-emerald-300 mb-2">Application Submitted Successfully!</h2>
+          <p class="text-sm text-white/90">
+            Thank you for your interest in joining BAS International School, Muddebihal.
+            Our recruitment team will review your application and contact you if you are shortlisted.
+          </p>
+        </div>
+
+        <div id="career-error" class="hidden mb-6 p-4 rounded-xl bg-red-500/15 border border-red-400/40 text-red-200 text-sm">
+          Oops! Something went wrong while submitting your application. Please try again.
+        </div>
+
+        <form id="career-form" action={contact_form_action} method="POST" class="space-y-5">
+          <input type="hidden" name="access_key" value="c0f8f35a-3868-42fe-9bbb-8ea639d7f6ec" />
+          <input type="hidden" name="subject" value="New Recruitment Application 2027-28" />
+          <input type="hidden" name="captcha" value="false" />
+
+          <div>
+            <label for="full_name" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">Full Name*</label>
+            <input
+              id="full_name"
+              type="text"
+              name="full_name"
+              required
+              placeholder="Enter your full name"
+              class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mobile" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">Mobile Number*</label>
+              <input
+                id="mobile"
+                type="tel"
+                name="mobile"
+                required
+                pattern="[0-9]{10}"
+                maxlength="10"
+                minlength="10"
+                inputmode="numeric"
+                placeholder="10-digit mobile number"
+                class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white"
+              />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">Email Address*</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                required
+                placeholder="Enter your email address"
+                class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="position" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">Position Applying For*</label>
+              <select
+                id="position"
+                name="position"
+                required
+                class="w-full bg-primary border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white"
+              >
+                <option value="">Select Position</option>
+                {positions.map((pos) => <option value={pos}>{pos}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="subject_department" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">Subject / Department*</label>
+              <select
+                id="subject_department"
+                name="subject_department"
+                required
+                class="w-full bg-primary border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white"
+              >
+                <option value="">Select Subject</option>
+                {subjects.map((subj) => <option value={subj}>{subj}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="qualification" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">Highest Qualification*</label>
+              <select
+                id="qualification"
+                name="qualification"
+                required
+                class="w-full bg-primary border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white"
+              >
+                <option value="">Select Qualification</option>
+                {qualifications.map((qual) => <option value={qual}>{qual}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="experience" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">Total Experience*</label>
+              <select
+                id="experience"
+                name="experience"
+                required
+                class="w-full bg-primary border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white"
+              >
+                <option value="">Select Experience</option>
+                {experiences.map((exp) => <option value={exp}>{exp}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="previous_org" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">Previous School / Organisation</label>
+              <input
+                id="previous_org"
+                type="text"
+                name="previous_organisation"
+                placeholder="Enter school / organisation name"
+                class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white"
+              />
+            </div>
+            <div>
+              <label for="tet_ctet" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">TET / CTET Qualified*</label>
+              <select
+                id="tet_ctet"
+                name="tet_ctet_qualified"
+                required
+                class="w-full bg-primary border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-white"
+              >
+                <option value="">Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="Not Applicable">Not Applicable</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-semibold uppercase tracking-wider mb-1.5 text-white/90">Message / Additional Details</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Tell us about yourself or any additional information."
+              class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-white/50 focus:outline-none focus:border-white"
+            ></textarea>
+          </div>
+
+          <button
+            id="career-submit"
+            type="submit"
+            class="btn btn-white w-full py-3.5 text-base font-bold uppercase tracking-wider rounded-lg shadow-lg hover:bg-white/90 transition"
+          >
+            Submit Application
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const careerForm = document.getElementById("career-form");
+    const successBox = document.getElementById("career-success");
+    const errorBox = document.getElementById("career-error");
+    const submitBtn = document.getElementById("career-submit");
+
+    if (careerForm) {
+      careerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        successBox?.classList.add("hidden");
+        errorBox?.classList.add("hidden");
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Submitting...";
+        }
+
+        try {
+          const response = await fetch(careerForm.action, {
+            method: "POST",
+            body: new FormData(careerForm),
+            headers: { Accept: "application/json" },
+          });
+          const data = await response.json();
+          if (data.success) {
+            careerForm.reset();
+            successBox?.classList.remove("hidden");
+            successBox?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } else {
+            errorBox?.classList.remove("hidden");
+          }
+        } catch {
+          errorBox?.classList.remove("hidden");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Application";
+          }
+        }
+      });
+    }
+  </script>
+</Base>
